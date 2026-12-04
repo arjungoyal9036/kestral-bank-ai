@@ -181,9 +181,10 @@ sample-docs/         bank policy documents to upload to Blob (source/*.md = edit
 eval/                evaluation-set.csv, run_experiments.py, results/
 scripts/             seed_documents.py, smoke_test.py, build_sample_docs.py, capture_flow.py, export_deck_pdf.py
 docs/                01-use-cases ... 06-governance, architecture, demo-script, evidence/,
-                     screenshots/ (27 numbered flow screenshots), presentation/ (slide deck source)
+                     presentation/ (slide deck source)
 postman/             API collection
-Deliverable Output/  submission documents: screenshots (Word), presentation (PDF), submission checklist (Word)
+Output/              submission documents: screenshots (Word), presentation (PDF), submission checklist (Word);
+                     screenshots/ (27 numbered flow screenshots)
 ```
 
 ## Troubleshooting

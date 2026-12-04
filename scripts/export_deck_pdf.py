@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DECK = ROOT / "docs" / "presentation" / "deck" / "project"
 SCREENS = ROOT / "docs" / "presentation" / "screens"
-OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Deliverable Output" / "Presentation.pdf"
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Output" / "Presentation.pdf"
 IMAGES = {
     "304d9332743ff33fba1bb5e1e4c5f37a": "final-ingest.png",
     "e7b80576432543126b2573c6c7ea62e0": "final-chat.png",
@@ -68,7 +68,7 @@ section {{ width: 1920px; height: 1080px; position: relative; overflow: hidden; 
 section.dark .ico-box svg {{ color: var(--teal-lt); }}
 .rise, .fade {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
 </style></head><body>{''.join(slides)}</body></html>"""
-tmp = ROOT / "Deliverable Output" / ".deck-render.html"
+tmp = ROOT / "Output" / ".deck-render.html"
 tmp.write_text(page, encoding="utf-8")
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome")
@@ -79,7 +79,7 @@ with sync_playwright() as p:
     pg.pdf(path=str(OUT), width="1920px", height="1080px", print_background=True)
     for i in (1, 13, 15):  # preview a few pages for checking
         pg.evaluate(f"document.querySelectorAll('section')[{i-1}].scrollIntoView()")
-        pg.screenshot(path=str(ROOT / "Deliverable Output" / f".preview-{i:02d}.png"))
+        pg.screenshot(path=str(ROOT / "Output" / f".preview-{i:02d}.png"))
     b.close()
 tmp.unlink()
 print("pages:", len(slides), "overflowing:", over or "none", "->", OUT)

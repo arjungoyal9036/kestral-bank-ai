@@ -1,6 +1,6 @@
 """Walk through the whole application in a browser and save numbered screenshots.
 
-Usage: python scripts/capture_flow.py [outdir]   (default: docs/screenshots)
+Usage: python scripts/capture_flow.py [outdir]   (default: Output/screenshots)
 Needs: the stack running on http://127.0.0.1:8080, Playwright + Chrome, ADMIN_EMAIL/ADMIN_PASSWORD in .env.
 A fresh customer is registered on every run, so the flow always starts from an empty profile.
 """
@@ -8,7 +8,7 @@ import json, pathlib, sys, time, urllib.request, uuid
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "screenshots"
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Output" / "screenshots"
 BASE = "http://127.0.0.1:8080"
 env = dict(l.strip().split("=", 1) for l in open(ROOT / ".env", encoding="utf-8") if "=" in l and not l.startswith("#"))
 DEMO_DOC = ROOT / "sample-docs" / "demo-new-document" / "fixed-deposit-and-locker-rules.pdf"
