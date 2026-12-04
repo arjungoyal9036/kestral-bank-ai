@@ -1,0 +1,35 @@
+Clean-clone test of README.md (2026-12-04)
+
+git clone https://github.com/arjungoyal9036/kestral-bank-ai.git -> commit fbe391b
+cp .env.example values -> .env; docker compose -p kbclean up --build -d (new, empty volumes)
+Build and start: 17:16:19 -> 17:17:36 (all 16 containers healthy)
+Note: wait until the api-gateway container reports healthy before the steps below;
+a first attempt sent requests while it was still starting and got 'connection closed'.
+
+== health
+ok 7 services {'auth': 'ok', 'customer': 'ok', 'account': 'ok', 'transaction': 'ok', 'notification': 'ok', 'document': 'ok', 'ai': 'ok'}
+== seed_documents.py
+upload savings-account-terms.pdf                -> 201 bank-policies/savings-account-terms.pdf
+
+Blob container 'bank-policies' now holds 6 documents
+
+Running ingestion (POST /ai/ingest) ...
+  card-dispute-procedure.pdf               indexed    pages=2 chunks=4
+  fees-and-charges-schedule.pdf            indexed    pages=2 chunks=5
+  fixed-deposit-and-locker-rules.pdf       indexed    pages=2 chunks=4
+  personal-loan-eligibility.docx           indexed    pages=3 chunks=4
+  privacy-policy.txt                       indexed    pages=3 chunks=3
+  savings-account-terms.pdf                indexed    pages=3 chunks=5
+Collection 'bank_policies': 25 vectors (chunk 300/40 tokens, 6614 embedding tokens, 10.47 s)
+== smoke_test.py --ai
+[PASS] PII masked + injection blocked in one message
+[PASS] RAG answer with citation
+[PASS] Unanswerable -> safe not-found
+[PASS] PII masked before model
+[PASS] Explain transactions via tool call
+[PASS] Token usage report available
+
+37/37 checks passed
+
+== unit tests (docker compose exec ai-assistant-service python -m pytest -q tests)
+52 passed in 6.98s

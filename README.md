@@ -109,7 +109,7 @@ Core banking works without the Azure values. The AI endpoints then return `503 A
 docker compose up --build -d
 ```
 
-Compose starts RabbitMQ, Qdrant, 6 PostgreSQL databases and 8 services. Startup is ordered by health checks, and the gateway only starts when every service is healthy.
+Compose starts RabbitMQ, Qdrant, 6 PostgreSQL databases and 8 services. Startup is ordered by health checks, and the gateway only starts when every service is healthy. Wait until `docker compose ps` shows `api-gateway` as healthy (about a minute after the build) before running the scripts below.
 
 - Health of everything: <http://127.0.0.1:8080/health/all>
 - Web UI: <http://127.0.0.1:8080/> - sign in or register; customers get Overview (account cards), Payments
