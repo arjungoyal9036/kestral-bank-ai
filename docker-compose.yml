@@ -1,0 +1,236 @@
+# Bank GenAI capstone - whole system on one machine:  docker compose up --build -d
+# Only the api-gateway (8080) and two dashboards (RabbitMQ 15672, Qdrant 6333) are published, on localhost only.
+name: bank-genai
+
+x-service-env: &service-env
+  INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?set INTERNAL_SERVICE_TOKEN in .env}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  HTTP_TIMEOUT_SECONDS: ${HTTP_TIMEOUT_SECONDS:-5}
+
+x-http-health: &http-health
+  test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+  interval: 10s
+  timeout: 5s
+  retries: 12
+  start_period: 20s
+
+x-pg-health: &pg-health
+  test: ["CMD-SHELL", "pg_isready -U bank -d $${POSTGRES_DB}"]
+  interval: 5s
+  timeout: 5s
+  retries: 20
+
+x-pg: &pg
+  image: postgres:16-alpine
+  restart: unless-stopped
+  healthcheck: *pg-health
+
+services:
+  # ------------------------------------------------------------------ infrastructure
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-bank}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in .env}
+    ports: ["127.0.0.1:15672:15672"]
+    volumes: [rabbitmq-data:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.6
+    restart: unless-stopped
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: [qdrant-data:/qdrant/storage]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # One PostgreSQL instance per service: no shared database.
+  auth-db:
+    <<: *pg
+    environment: {POSTGRES_DB: auth, POSTGRES_USER: bank, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}"}
+    volumes: [auth-db:/var/lib/postgresql/data]
+  customer-db:
+    <<: *pg
+    environment: {POSTGRES_DB: customer, POSTGRES_USER: bank, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: [customer-db:/var/lib/postgresql/data]
+  account-db:
+    <<: *pg
+    environment: {POSTGRES_DB: account, POSTGRES_USER: bank, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: [account-db:/var/lib/postgresql/data]
+  transaction-db:
+    <<: *pg
+    environment: {POSTGRES_DB: transaction, POSTGRES_USER: bank, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: [transaction-db:/var/lib/postgresql/data]
+  notification-db:
+    <<: *pg
+    environment: {POSTGRES_DB: notification, POSTGRES_USER: bank, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: [notification-db:/var/lib/postgresql/data]
+  ai-db:
+    <<: *pg
+    environment: {POSTGRES_DB: ai, POSTGRES_USER: bank, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}
+    volumes: [ai-db:/var/lib/postgresql/data]
+
+  # ------------------------------------------------------------------ microservices
+  auth-service:
+    build: ./services/auth-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      SERVICE_NAME: auth-service
+      DATABASE_URL: postgresql://bank:${POSTGRES_PASSWORD}@auth-db:5432/auth
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      JWT_TTL_MINUTES: ${JWT_TTL_MINUTES:-60}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD}@rabbitmq:5672/
+    depends_on:
+      auth-db: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    healthcheck: *http-health
+
+  customer-service:
+    build: ./services/customer-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      SERVICE_NAME: customer-service
+      DATABASE_URL: postgresql://bank:${POSTGRES_PASSWORD}@customer-db:5432/customer
+    depends_on:
+      customer-db: {condition: service_healthy}
+    healthcheck: *http-health
+
+  account-service:
+    build: ./services/account-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      SERVICE_NAME: account-service
+      DATABASE_URL: postgresql://bank:${POSTGRES_PASSWORD}@account-db:5432/account
+      CUSTOMER_SERVICE_URL: http://customer-service:8000
+    depends_on:
+      account-db: {condition: service_healthy}
+      customer-service: {condition: service_healthy}
+    healthcheck: *http-health
+
+  transaction-service:
+    build: ./services/transaction-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      SERVICE_NAME: transaction-service
+      DATABASE_URL: postgresql://bank:${POSTGRES_PASSWORD}@transaction-db:5432/transaction
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD}@rabbitmq:5672/
+    depends_on:
+      transaction-db: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    healthcheck: *http-health
+
+  notification-service:
+    build: ./services/notification-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      SERVICE_NAME: notification-service
+      DATABASE_URL: postgresql://bank:${POSTGRES_PASSWORD}@notification-db:5432/notification
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD}@rabbitmq:5672/
+    depends_on:
+      notification-db: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    healthcheck: *http-health
+
+  document-service:
+    build: ./services/document-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      SERVICE_NAME: document-service
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+    healthcheck: *http-health
+
+  ai-assistant-service:
+    build:
+      context: .
+      dockerfile: services/ai-assistant-service/Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      SERVICE_NAME: ai-assistant-service
+      DATABASE_URL: postgresql://bank:${POSTGRES_PASSWORD}@ai-db:5432/ai
+      QDRANT_URL: http://qdrant:6333
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+      TRANSACTION_SERVICE_URL: http://transaction-service:8000
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2025-04-01-preview}
+      AZURE_OPENAI_CHAT_DEPLOYMENT: ${AZURE_OPENAI_CHAT_DEPLOYMENT:-}
+      AZURE_OPENAI_EMBEDDING_DEPLOYMENT: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:-}
+      CHAT_MODEL_TYPE: ${CHAT_MODEL_TYPE:-auto}
+      REASONING_EFFORT: ${REASONING_EFFORT:-minimal}
+      REASONING_TOKEN_BUDGET: ${REASONING_TOKEN_BUDGET:-1500}
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-bank_policies}
+      CHUNK_SIZE_TOKENS: ${CHUNK_SIZE_TOKENS:-300}
+      CHUNK_OVERLAP_TOKENS: ${CHUNK_OVERLAP_TOKENS:-40}
+      TOP_K: ${TOP_K:-4}
+      SIMILARITY_THRESHOLD: ${SIMILARITY_THRESHOLD:-0.40}
+      TEMPERATURE: ${TEMPERATURE:-0.1}
+      TOP_P: ${TOP_P:-1.0}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-500}
+      MAX_INPUT_CHARS: ${MAX_INPUT_CHARS:-2000}
+      EXPLAIN_TEMPERATURE: ${EXPLAIN_TEMPERATURE:-0.3}
+      EXPLAIN_MAX_TOKENS: ${EXPLAIN_MAX_TOKENS:-400}
+      PROMPT_RAG_VERSION: ${PROMPT_RAG_VERSION:-3}
+      PROMPT_EXPLAIN_VERSION: ${PROMPT_EXPLAIN_VERSION:-1}
+      AI_RATE_LIMIT_PER_MINUTE: ${AI_RATE_LIMIT_PER_MINUTE:-10}
+      AI_RATE_LIMIT_ADMIN_PER_MINUTE: ${AI_RATE_LIMIT_ADMIN_PER_MINUTE:-120}
+      ESCALATION_CONFIDENCE: ${ESCALATION_CONFIDENCE:-0.5}
+      PRICE_INPUT_PER_1M: ${PRICE_INPUT_PER_1M:-0}
+      PRICE_OUTPUT_PER_1M: ${PRICE_OUTPUT_PER_1M:-0}
+      PRICE_EMBEDDING_PER_1M: ${PRICE_EMBEDDING_PER_1M:-0}
+    depends_on:
+      ai-db: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+      transaction-service: {condition: service_healthy}
+    healthcheck: *http-health
+
+  api-gateway:
+    build: ./services/api-gateway
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8000"]
+    environment:
+      <<: *service-env
+      SERVICE_NAME: api-gateway
+      GATEWAY_RATE_LIMIT_PER_MINUTE: ${GATEWAY_RATE_LIMIT_PER_MINUTE:-120}
+    depends_on:
+      auth-service: {condition: service_healthy}
+      customer-service: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+      transaction-service: {condition: service_healthy}
+      notification-service: {condition: service_healthy}
+      document-service: {condition: service_healthy}
+      ai-assistant-service: {condition: service_healthy}
+    healthcheck: *http-health
+
+volumes:
+  rabbitmq-data:
+  qdrant-data:
+  auth-db:
+  customer-db:
+  account-db:
+  transaction-db:
+  notification-db:
+  ai-db:

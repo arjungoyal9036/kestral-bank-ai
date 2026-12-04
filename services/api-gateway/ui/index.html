@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Bank</title>
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+
+<!-- ============================================================ AUTH SCREEN -->
+<div id="authScreen" class="auth-screen">
+  <div class="auth-brand">
+    <div class="logo-mark big">K</div>
+    <h1>Kestrel Bank</h1>
+    <p>Digital banking with a safe, document-grounded AI assistant.</p>
+    <ul class="auth-points">
+      <li>Accounts, transfers and statements</li>
+      <li>Answers cited from the bank's approved policies</li>
+      <li>Plain-language explanations of your transactions</li>
+    </ul>
+    <p class="fine">Kestrel Bank is fictional. Prototype for demonstration only.</p>
+  </div>
+  <div class="auth-card">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-auth-tab="login" role="tab">Sign in</button>
+      <button class="tab" data-auth-tab="register" role="tab">Create account</button>
+    </div>
+    <form id="authForm" autocomplete="on">
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" required autocomplete="username" placeholder="you@example.com">
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+      <button type="submit" class="btn primary block" id="authSubmit">Sign in</button>
+      <p class="form-msg" id="authMsg"></p>
+    </form>
+    <button class="link-btn" id="authHealthBtn">View system status</button>
+    <div id="authHealth" class="health-grid compact hidden"></div>
+  </div>
+</div>
+
+<!-- ============================================================ APP SHELL -->
+<div id="appShell" class="shell hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo-mark">K</div><span>Kestrel Bank</span></div>
+    <nav id="nav">
+      <a data-view="overview" class="active"><span class="ico">&#9638;</span>Overview</a>
+      <a data-view="payments"><span class="ico">&#8644;</span>Payments</a>
+      <a data-view="statement"><span class="ico">&#9776;</span>Statement</a>
+      <a data-view="notifications"><span class="ico">&#9993;</span>Notifications <span class="pill hidden" id="notifCount"></span></a>
+      <a data-view="assistant"><span class="ico">&#10022;</span>AI Assistant</a>
+      <div class="nav-section admin-only hidden">Administration</div>
+      <a data-view="documents" class="admin-only hidden"><span class="ico">&#128462;</span>Documents &amp; RAG</a>
+      <a data-view="governance" class="admin-only hidden"><span class="ico">&#9881;</span>AI Governance</a>
+      <a data-view="system" class="admin-only hidden"><span class="ico">&#9679;</span>System Health</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="who"><div class="avatar" id="avatar">?</div><div><div id="whoName">-</div><div class="muted small" id="whoRole">-</div></div></div>
+      <button class="btn ghost block" id="logoutBtn">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <h2 id="viewTitle">Overview</h2>
+      <div class="topbar-right"><span class="muted small" id="lastCid" title="Correlation ID of the last request"></span></div>
+    </header>
+
+    <!-- ---------------------------------------------------- OVERVIEW -->
+    <section class="view" id="view-overview">
+      <div id="profileBanner" class="banner hidden">
+        <div><strong>Complete your profile</strong><div class="muted">A customer profile is required before you can open an account.</div></div>
+        <form id="profileForm" class="inline-form">
+          <input id="profileName" placeholder="Full name" required minlength="2">
+          <input id="profilePhone" placeholder="Mobile (optional)">
+          <button class="btn primary">Save profile</button>
+        </form>
+      </div>
+      <div class="cards-row" id="summaryRow">
+        <div class="stat"><div class="muted small">Total balance</div><div class="stat-value" id="totalBalance">Rs. 0.00</div></div>
+        <div class="stat"><div class="muted small">Accounts</div><div class="stat-value" id="accountCount">0</div></div>
+        <div class="stat"><div class="muted small">KYC status</div><div class="stat-value" id="kycStatus">-</div></div>
+      </div>
+      <div class="section-head">
+        <h3>Your accounts</h3>
+        <form id="openAccountForm" class="inline-form">
+          <select id="openAccountType"><option value="SAVINGS">Savings</option><option value="CURRENT">Current</option></select>
+          <button class="btn primary">+ Open account</button>
+        </form>
+      </div>
+      <div class="account-grid" id="accountGrid"></div>
+      <div class="empty hidden" id="noAccounts">No accounts yet. Open a savings or current account to get started.</div>
+    </section>
+
+    <!-- ---------------------------------------------------- PAYMENTS -->
+    <section class="view hidden" id="view-payments">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Transfer money</h3>
+          <form id="transferForm">
+            <label>From account</label><select id="trFrom" class="account-select" required></select>
+            <label>To account number</label><input id="trTo" required pattern="\d{6,20}" placeholder="12-digit account number">
+            <label>Amount (Rs.)</label><input id="trAmount" type="number" min="0.01" step="0.01" required>
+            <label>Description (optional)</label><input id="trDesc" maxlength="140">
+            <label>Request ID <span class="muted small">(idempotency key: re-sending the same ID never debits twice)</span></label>
+            <div class="input-row"><input id="trReq" readonly><button type="button" class="btn ghost" id="trNewReq">New</button></div>
+            <button class="btn primary block">Send transfer</button>
+          </form>
+          <div id="transferResult"></div>
+        </div>
+        <div class="card">
+          <h3>Deposit or withdraw</h3>
+          <form id="moveForm">
+            <label>Account</label><select id="mvAccount" class="account-select" required></select>
+            <label>Amount (Rs.)</label><input id="mvAmount" type="number" min="0.01" step="0.01" required>
+            <label>Description (optional)</label><input id="mvDesc" maxlength="140">
+            <div class="btn-row">
+              <button class="btn primary" data-move="deposit">Deposit</button>
+              <button class="btn secondary" data-move="withdraw">Withdraw</button>
+            </div>
+          </form>
+          <div id="moveResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- STATEMENT -->
+    <section class="view hidden" id="view-statement">
+      <div class="card">
+        <form id="statementForm" class="filter-bar">
+          <div><label>Account</label><select id="stAccount" class="account-select" required></select></div>
+          <div><label>From</label><input id="stFrom" type="date"></div>
+          <div><label>To</label><input id="stTo" type="date"></div>
+          <div class="align-end"><button class="btn primary">Show statement</button></div>
+        </form>
+        <div id="statementMeta" class="muted small"></div>
+        <div class="table-wrap"><table class="data" id="statementTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- NOTIFICATIONS -->
+    <section class="view hidden" id="view-notifications">
+      <div class="card">
+        <div class="section-head"><h3>Notifications</h3><button class="btn ghost" id="refreshNotifs">Refresh</button></div>
+        <p class="muted small">Recorded asynchronously by notification-service from RabbitMQ events (transfer completed, login).</p>
+        <ul class="timeline" id="notifList"></ul>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- ASSISTANT -->
+    <section class="view hidden" id="view-assistant">
+      <div class="chat-layout">
+        <div class="chat-card">
+          <div class="chat-log" id="chatLog">
+            <div class="chat-welcome">
+              <div class="logo-mark big">K</div>
+              <h3>Ask Kestrel Assistant</h3>
+              <p class="muted">Answers come only from the bank's approved documents, with citations. Personal data is masked before it reaches the model.</p>
+              <div class="suggestions" id="suggestions"></div>
+            </div>
+          </div>
+          <form class="chat-input" id="chatForm">
+            <textarea id="chatText" rows="1" maxlength="4000" placeholder="Ask about fees, accounts, loans, cards..."></textarea>
+            <button class="btn primary" id="chatSend">Send</button>
+          </form>
+          <div class="chat-foot muted small"><span id="charCount">0</span> / 2000 characters &middot; AI-generated, not financial advice</div>
+        </div>
+        <aside class="card side-panel">
+          <h3>Explain my transactions</h3>
+          <p class="muted small">The assistant calls <code>get_recent_transactions</code>; the service checks you own the account before running it.</p>
+          <label>Account</label><select id="exAccount" class="account-select"></select>
+          <button class="btn primary block" id="explainBtn">Explain my last 3 transactions</button>
+          <hr>
+          <h3>Guardrail tests</h3>
+          <div class="chips-col" id="attackPrompts"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- DOCUMENTS & RAG -->
+    <section class="view hidden" id="view-documents">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Upload policy document</h3>
+          <p class="muted small">Stored in Azure Blob Storage, container <code id="containerName">bank-policies</code>. PDF, DOCX or TXT.</p>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="docFile" accept=".pdf,.docx,.txt" hidden>
+            <span id="dropText">Drop a file here or click to choose</span>
+          </label>
+          <div class="btn-row"><button class="btn primary" id="uploadBtn">Upload to Blob</button><button class="btn secondary" id="ingestBtn">Run ingestion</button></div>
+          <div id="ingestResult"></div>
+        </div>
+        <div class="card">
+          <div class="section-head"><h3>Vector database</h3><button class="btn ghost" id="refreshStats">Refresh</button></div>
+          <div id="vectorStats"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-head"><h3>Documents in Blob Storage</h3><button class="btn ghost" id="refreshDocs">Refresh</button></div>
+        <div class="table-wrap"><table class="data" id="docTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- GOVERNANCE -->
+    <section class="view hidden" id="view-governance">
+      <div class="card">
+        <div class="section-head"><h3>Token usage &amp; cost</h3><button class="btn ghost" id="refreshUsage">Refresh</button></div>
+        <div id="usagePanel"></div>
+      </div>
+      <div class="card">
+        <div class="section-head">
+          <h3>AI audit log</h3>
+          <div class="inline-form">
+            <select id="auditFilter"><option value="">All outcomes</option><option>ANSWERED</option><option>NOT_FOUND</option><option>BLOCKED_INJECTION</option><option>REFUSED_ACTION</option><option>REFUSED_DATA_ACCESS</option><option>REFUSED_OUT_OF_SCOPE</option><option>ESCALATION_REQUESTED</option><option>CONTENT_FILTERED</option><option>RATE_LIMITED</option><option>ERROR</option></select>
+            <button class="btn ghost" id="refreshAudit">Refresh</button>
+          </div>
+        </div>
+        <p class="muted small">Only PII-masked text is stored. Click a row for the full record.</p>
+        <div class="table-wrap"><table class="data clickable" id="auditTable"></table></div>
+      </div>
+      <div class="card">
+        <h3>Active configuration</h3>
+        <div id="configPanel" class="kv-grid"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- SYSTEM -->
+    <section class="view hidden" id="view-system">
+      <div class="card">
+        <div class="section-head"><h3>Service health</h3><button class="btn ghost" id="refreshHealth">Refresh</button></div>
+        <div class="health-grid" id="healthGrid"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="modal-close" id="modalClose">&times;</button><pre id="modalBody"></pre></div></div>
+
+<script src="/ui/app.js"></script>
+</body>
+</html>

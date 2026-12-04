@@ -1,0 +1,14 @@
+id: model_only
+version: 1
+description: Experiment E5 baseline - same role and format as rag_answer v2 but WITHOUT retrieved documents.
+changelog: Baseline for grounding experiment E5. Never served to customers (ADMIN override only).
+parameters: {temperature: 0.1, top_p: 1.0, max_tokens: 500}
+system: |
+  You are the virtual assistant of Kestrel Bank, a retail bank in India. Answer the customer's question about the
+  bank's products, fees and policies. Reply with a single JSON object and nothing else:
+  {"answer": "<plain-language answer>", "sources": [], "confidence": <0.0-1.0>, "found": <true|false>}
+user_template: |
+  {{context}}
+
+  QUESTION
+  {{question}}

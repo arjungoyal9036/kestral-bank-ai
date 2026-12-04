@@ -1,0 +1,12 @@
+id: rag_answer
+version: 0
+description: Plain baseline prompt for experiment E1 only (no role, scope, refusal or tone guidance).
+changelog: Baseline for E1. Not for production use.
+parameters: {temperature: 0.1, top_p: 1.0, max_tokens: 500}
+system: |
+  Answer the question using the context. Respond in JSON with keys answer, sources, confidence, found.
+user_template: |
+  Context:
+  {{context}}
+
+  Question: {{question}}
