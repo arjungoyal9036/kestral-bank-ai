@@ -1,0 +1,12 @@
+<section id="problem">
+<p class="eyebrow rise">The problem</p>
+<h2 class="title rise" style="--i:1">One rule: no source, no answer</h2>
+<p class="lede rise" style="--i:2">Customers ask about fees, deadlines and eligibility. A confident wrong answer is a conduct risk, so the assistant may only answer from the bank’s approved documents, and must say so when it cannot.</p>
+<div class="cards">
+<div class="card rise" style="--i:3"><div class="ico-box"><x-icon name="Book"></x-icon></div><h3>Policy questions</h3><p class="body">Retrieval over policy PDFs, DOCX and TXT stored in Azure Blob Storage. Every answer cites document and page.</p></div>
+<div class="card rise" style="--i:4"><div class="ico-box"><x-icon name="Search"></x-icon></div><h3>Explain my transactions</h3><p class="body">Function calling reads the customer’s own recent transactions, after an ownership check, and explains them in plain language.</p></div>
+<div class="card rise" style="--i:5"><div class="ico-box"><x-icon name="Trust"></x-icon></div><h3>Governed by design</h3><p class="body">PII masking, injection blocking, scope refusals, human escalation, a full audit trail and cost per 1,000 questions.</p></div>
+</div>
+<div class="foot"><p>Kestrel Bank · AI-enabled banking on microservices</p><p class="pnum"></p></div>
+<aside>The use-case reasoning: banking questions are high-stakes and policy-specific. A general model will happily invent a plausible fee. So the design starts from one rule: no source, no answer. Three use cases: policy Q&A with retrieval, transaction explanation with function calling, and governance around both. Use-case write-up is docs/01-use-cases.md.</aside>
+</section>

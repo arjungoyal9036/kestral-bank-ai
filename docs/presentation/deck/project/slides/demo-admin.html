@@ -1,0 +1,10 @@
+<section id="demo-admin">
+<p class="eyebrow rise">Demo · admin view</p>
+<h2 class="title rise" style="--i:1">Documents in, answers audited, cost visible</h2>
+<div class="shots2">
+<div class="shot-col fade" style="--i:2"><img class="shot" style="width:808px; height:505px" src="/_blob/2483c9c65f221c0ed0f4a62bd4b49558" alt="Documents and RAG page: upload to Blob, run ingestion, vector database with 21 chunks across 5 documents"><p class="small cap">Upload to Blob, ingest, and see chunks per document in Qdrant.</p></div>
+<div class="shot-col fade" style="--i:3"><img class="shot" style="width:808px; height:505px" src="/_blob/1e476264e0166129f2ce3ef48536b9f6" alt="AI Governance page: token usage and cost per 1,000 questions, guardrail outcome counts and the audit log"><p class="small cap">Cost per 1,000 questions, every guardrail outcome, and the masked audit log.</p></div>
+</div>
+<div class="foot"><p>ADMIN role required: the gateway checks it before the request reaches the service</p><p class="pnum"></p></div>
+<aside>As ADMIN: upload fixed-deposit-and-locker-rules.pdf, click Run ingestion. The result shows the new document indexed with 4 chunks, the other five unchanged, 25 vectors in total. Ask "What is the penalty for withdrawing a fixed deposit before maturity?": answered with a citation to the new PDF. Then open AI Governance: the outcome bars, cost per 1,000 questions and the audit log with the masked card number from a moment ago.</aside>
+</section>

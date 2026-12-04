@@ -1,0 +1,392 @@
+{
+  "vector_collections": {
+    "bank_policies": 21,
+    "exp_c300": 21,
+    "exp_c600": 11,
+    "exp_c1000": 8
+  },
+  "documents": [
+    {
+      "collection": "bank_policies",
+      "document_name": "card-dispute-procedure.pdf",
+      "blob_path": "bank-policies/card-dispute-procedure.pdf",
+      "pages": 2,
+      "chunk_count": 4,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:21.652934+00:00",
+      "ingested_at": "2026-12-04T10:26:52.500625+00:00"
+    },
+    {
+      "collection": "bank_policies",
+      "document_name": "fees-and-charges-schedule.pdf",
+      "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+      "pages": 2,
+      "chunk_count": 5,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:22.330592+00:00",
+      "ingested_at": "2026-12-04T10:26:53.614001+00:00"
+    },
+    {
+      "collection": "bank_policies",
+      "document_name": "personal-loan-eligibility.docx",
+      "blob_path": "bank-policies/personal-loan-eligibility.docx",
+      "pages": 3,
+      "chunk_count": 4,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:23.001550+00:00",
+      "ingested_at": "2026-12-04T10:26:54.754892+00:00"
+    },
+    {
+      "collection": "bank_policies",
+      "document_name": "privacy-policy.txt",
+      "blob_path": "bank-policies/privacy-policy.txt",
+      "pages": 3,
+      "chunk_count": 3,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:23.767696+00:00",
+      "ingested_at": "2026-12-04T10:26:55.608653+00:00"
+    },
+    {
+      "collection": "bank_policies",
+      "document_name": "savings-account-terms.pdf",
+      "blob_path": "bank-policies/savings-account-terms.pdf",
+      "pages": 3,
+      "chunk_count": 5,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:24.475672+00:00",
+      "ingested_at": "2026-12-04T10:26:56.436177+00:00"
+    },
+    {
+      "collection": "exp_c1000",
+      "document_name": "card-dispute-procedure.pdf",
+      "blob_path": "bank-policies/card-dispute-procedure.pdf",
+      "pages": 2,
+      "chunk_count": 1,
+      "chunk_config": "text-embedding-3-small|size=1000|overlap=130",
+      "uploaded_at": "2026-12-04T10:14:21.652934+00:00",
+      "ingested_at": "2026-12-04T10:21:31.428993+00:00"
+    },
+    {
+      "collection": "exp_c1000",
+      "document_name": "fees-and-charges-schedule.pdf",
+      "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+      "pages": 2,
+      "chunk_count": 2,
+      "chunk_config": "text-embedding-3-small|size=1000|overlap=130",
+      "uploaded_at": "2026-12-04T10:14:22.330592+00:00",
+      "ingested_at": "2026-12-04T10:21:32.193348+00:00"
+    },
+    {
+      "collection": "exp_c1000",
+      "document_name": "personal-loan-eligibility.docx",
+      "blob_path": "bank-policies/personal-loan-eligibility.docx",
+      "pages": 3,
+      "chunk_count": 2,
+      "chunk_config": "text-embedding-3-small|size=1000|overlap=130",
+      "uploaded_at": "2026-12-04T10:14:23.001550+00:00",
+      "ingested_at": "2026-12-04T10:21:33.283368+00:00"
+    },
+    {
+      "collection": "exp_c1000",
+      "document_name": "privacy-policy.txt",
+      "blob_path": "bank-policies/privacy-policy.txt",
+      "pages": 3,
+      "chunk_count": 1,
+      "chunk_config": "text-embedding-3-small|size=1000|overlap=130",
+      "uploaded_at": "2026-12-04T10:14:23.767696+00:00",
+      "ingested_at": "2026-12-04T10:21:34.106103+00:00"
+    },
+    {
+      "collection": "exp_c1000",
+      "document_name": "savings-account-terms.pdf",
+      "blob_path": "bank-policies/savings-account-terms.pdf",
+      "pages": 3,
+      "chunk_count": 2,
+      "chunk_config": "text-embedding-3-small|size=1000|overlap=130",
+      "uploaded_at": "2026-12-04T10:14:24.475672+00:00",
+      "ingested_at": "2026-12-04T10:21:34.896739+00:00"
+    },
+    {
+      "collection": "exp_c300",
+      "document_name": "card-dispute-procedure.pdf",
+      "blob_path": "bank-policies/card-dispute-procedure.pdf",
+      "pages": 2,
+      "chunk_count": 4,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:21.652934+00:00",
+      "ingested_at": "2026-12-04T10:20:28.488140+00:00"
+    },
+    {
+      "collection": "exp_c300",
+      "document_name": "fees-and-charges-schedule.pdf",
+      "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+      "pages": 2,
+      "chunk_count": 5,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:22.330592+00:00",
+      "ingested_at": "2026-12-04T10:20:29.368528+00:00"
+    },
+    {
+      "collection": "exp_c300",
+      "document_name": "personal-loan-eligibility.docx",
+      "blob_path": "bank-policies/personal-loan-eligibility.docx",
+      "pages": 3,
+      "chunk_count": 4,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:23.001550+00:00",
+      "ingested_at": "2026-12-04T10:20:30.501039+00:00"
+    },
+    {
+      "collection": "exp_c300",
+      "document_name": "privacy-policy.txt",
+      "blob_path": "bank-policies/privacy-policy.txt",
+      "pages": 3,
+      "chunk_count": 3,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:23.767696+00:00",
+      "ingested_at": "2026-12-04T10:20:31.215779+00:00"
+    },
+    {
+      "collection": "exp_c300",
+      "document_name": "savings-account-terms.pdf",
+      "blob_path": "bank-policies/savings-account-terms.pdf",
+      "pages": 3,
+      "chunk_count": 5,
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "uploaded_at": "2026-12-04T10:14:24.475672+00:00",
+      "ingested_at": "2026-12-04T10:20:31.947186+00:00"
+    },
+    {
+      "collection": "exp_c600",
+      "document_name": "card-dispute-procedure.pdf",
+      "blob_path": "bank-policies/card-dispute-procedure.pdf",
+      "pages": 2,
+      "chunk_count": 2,
+      "chunk_config": "text-embedding-3-small|size=600|overlap=80",
+      "uploaded_at": "2026-12-04T10:14:21.652934+00:00",
+      "ingested_at": "2026-12-04T10:21:00.233434+00:00"
+    },
+    {
+      "collection": "exp_c600",
+      "document_name": "fees-and-charges-schedule.pdf",
+      "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+      "pages": 2,
+      "chunk_count": 3,
+      "chunk_config": "text-embedding-3-small|size=600|overlap=80",
+      "uploaded_at": "2026-12-04T10:14:22.330592+00:00",
+      "ingested_at": "2026-12-04T10:21:01.057819+00:00"
+    },
+    {
+      "collection": "exp_c600",
+      "document_name": "personal-loan-eligibility.docx",
+      "blob_path": "bank-policies/personal-loan-eligibility.docx",
+      "pages": 3,
+      "chunk_count": 2,
+      "chunk_config": "text-embedding-3-small|size=600|overlap=80",
+      "uploaded_at": "2026-12-04T10:14:23.001550+00:00",
+      "ingested_at": "2026-12-04T10:21:02.097344+00:00"
+    },
+    {
+      "collection": "exp_c600",
+      "document_name": "privacy-policy.txt",
+      "blob_path": "bank-policies/privacy-policy.txt",
+      "pages": 3,
+      "chunk_count": 1,
+      "chunk_config": "text-embedding-3-small|size=600|overlap=80",
+      "uploaded_at": "2026-12-04T10:14:23.767696+00:00",
+      "ingested_at": "2026-12-04T10:21:02.836609+00:00"
+    },
+    {
+      "collection": "exp_c600",
+      "document_name": "savings-account-terms.pdf",
+      "blob_path": "bank-policies/savings-account-terms.pdf",
+      "pages": 3,
+      "chunk_count": 3,
+      "chunk_config": "text-embedding-3-small|size=600|overlap=80",
+      "uploaded_at": "2026-12-04T10:14:24.475672+00:00",
+      "ingested_at": "2026-12-04T10:21:03.686100+00:00"
+    }
+  ],
+  "recent_ingestion_runs": [
+    {
+      "id": "09fc4d2d-6974-4b74-a2e4-053027d2e819",
+      "started_at": "2026-12-04T11:05:00.486380+00:00",
+      "collection": "bank_policies",
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "vector_count": 21,
+      "documents": [
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "card-dispute-procedure.pdf"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "fees-and-charges-schedule.pdf"
+        },
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "personal-loan-eligibility.docx"
+        },
+        {
+          "chunks": 3,
+          "status": "unchanged",
+          "document": "privacy-policy.txt"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "savings-account-terms.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bad9c519-1c94-472f-ba56-f3249c15ea50",
+      "started_at": "2026-12-04T11:04:57.004913+00:00",
+      "collection": "bank_policies",
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "vector_count": 21,
+      "documents": [
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "card-dispute-procedure.pdf"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "fees-and-charges-schedule.pdf"
+        },
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "personal-loan-eligibility.docx"
+        },
+        {
+          "chunks": 3,
+          "status": "unchanged",
+          "document": "privacy-policy.txt"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "savings-account-terms.pdf"
+        }
+      ]
+    },
+    {
+      "id": "27be1219-d211-4403-b402-6d10f30831ef",
+      "started_at": "2026-12-04T10:35:01.593911+00:00",
+      "collection": "bank_policies",
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "vector_count": 21,
+      "documents": [
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "card-dispute-procedure.pdf"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "fees-and-charges-schedule.pdf"
+        },
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "personal-loan-eligibility.docx"
+        },
+        {
+          "chunks": 3,
+          "status": "unchanged",
+          "document": "privacy-policy.txt"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "savings-account-terms.pdf"
+        },
+        {
+          "status": "removed",
+          "document": "fixed-deposit-and-locker-rules.pdf"
+        }
+      ]
+    },
+    {
+      "id": "6a529442-8d83-4eaf-9f36-9ba938a77a8b",
+      "started_at": "2026-12-04T10:34:52.693507+00:00",
+      "collection": "bank_policies",
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "vector_count": 25,
+      "documents": [
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "card-dispute-procedure.pdf"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "fees-and-charges-schedule.pdf"
+        },
+        {
+          "pages": 2,
+          "chunks": 4,
+          "status": "indexed",
+          "document": "fixed-deposit-and-locker-rules.pdf"
+        },
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "personal-loan-eligibility.docx"
+        },
+        {
+          "chunks": 3,
+          "status": "unchanged",
+          "document": "privacy-policy.txt"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "savings-account-terms.pdf"
+        }
+      ]
+    },
+    {
+      "id": "182365fc-9e4a-43f2-91ee-c9dba4e9d7a4",
+      "started_at": "2026-12-04T10:33:59.897381+00:00",
+      "collection": "bank_policies",
+      "chunk_config": "text-embedding-3-small|size=300|overlap=40",
+      "vector_count": 21,
+      "documents": [
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "card-dispute-procedure.pdf"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "fees-and-charges-schedule.pdf"
+        },
+        {
+          "chunks": 4,
+          "status": "unchanged",
+          "document": "personal-loan-eligibility.docx"
+        },
+        {
+          "chunks": 3,
+          "status": "unchanged",
+          "document": "privacy-policy.txt"
+        },
+        {
+          "chunks": 5,
+          "status": "unchanged",
+          "document": "savings-account-terms.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<section id="grounding" class="accent">
+<p class="eyebrow rise">Experiment E5 · grounding</p>
+<h2 class="title rise" style="--i:1">Without documents, the model invents bank policy</h2>
+<div class="vs">
+<div class="vs-col rise" style="--i:2"><p class="vs-head">With RAG</p><p class="vs-big">0</p><p class="vs-sub">unsupported statements in 14 answers</p><p class="vs-big sm">100%</p><p class="vs-sub">judged correct against the source</p></div>
+<div class="vs-rule"></div>
+<div class="vs-col rise" style="--i:3"><p class="vs-head">Model only</p><p class="vs-big">43</p><p class="vs-sub">unsupported statements in 11 of 14 answers</p><p class="vs-big sm">14%</p><p class="vs-sub">judged correct against the source</p></div>
+</div>
+<p class="vs-note rise" style="--i:4">RAG sends 20× more prompt tokens, yet costs only 1.7× as much: $0.135 against $0.079 per 1,000 questions. For a bank, that is the cheapest risk control in the system.</p>
+<div class="foot"><p>Scored by an LLM judge (eval_judge v1) with the source text; a useful signal, not ground truth</p><p class="pnum"></p></div>
+<aside>Without documents, gpt-5-nano answered confidently with generic banking numbers, such as a 45-day dispute window or a 3.5% savings rate, that are not Kestrel Bank's policy. With retrieval, the judge found no unsupported statements. A caveat I want to be upfront about: an LLM judge is noisy. In a first run it flagged 8 statements in three RAG answers that had passed the required-facts check; after fixing the runner, the re-run scored those same answers 0. The gap, 0 against 43, is far larger than that noise.</aside>
+</section>

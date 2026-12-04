@@ -1,0 +1,31 @@
+<section id="rag">
+<p class="eyebrow rise">Retrieval-augmented generation</p>
+<h2 class="title rise" style="--i:1">From a PDF in Blob Storage to a cited answer</h2>
+<p class="flow-label rise" style="--i:2">Ingest · admin, on demand</p>
+<div class="flow rise" style="--i:2">
+<div class="step"><p class="s-n">Store</p><p class="s-d">Azure Blob, container bank-policies</p></div>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<div class="step"><p class="s-n">Extract</p><p class="s-d">PDF, DOCX, TXT with page numbers</p></div>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<div class="step"><p class="s-n">Chunk</p><p class="s-d">300 tokens, 40 overlap</p></div>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<div class="step"><p class="s-n">Embed</p><p class="s-d">text-embedding-3-small</p></div>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<div class="step"><p class="s-n">Index</p><p class="s-d">Qdrant with document, page, blob path</p></div>
+</div>
+<p class="flow-label rise" style="--i:3">Answer · every question</p>
+<div class="flow rise" style="--i:3">
+<div class="step"><p class="s-n">Mask</p><p class="s-d">PII removed before anything else</p></div>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<div class="step"><p class="s-n">Retrieve</p><p class="s-d">Top 4 chunks by cosine similarity</p></div>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<div class="step hot"><p class="s-n">Threshold</p><p class="s-d">None above 0.40: “not found”, no model call</p></div>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<div class="step"><p class="s-n">Generate</p><p class="s-d">Prompt v3, JSON with cited labels</p></div>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<div class="step hot"><p class="s-n">Verify</p><p class="s-d">Cited sources must be retrieved ones</p></div>
+</div>
+<p class="body rise" style="--i:4; margin-top:36px">Re-ingestion is incremental: a SHA-256 manifest marks each document unchanged, updated or removed, and point IDs are deterministic, so running it twice adds no duplicates. Measured: 21 chunks from 5 documents; a second run left all 5 unchanged.</p>
+<div class="foot"><p>Kestrel Bank · AI-enabled banking on microservices</p><p class="pnum"></p></div>
+<aside>Two pipelines. Ingestion reads every blob, extracts text page by page, chunks by tokens with overlap, embeds in batches and upserts into Qdrant with metadata. Query: mask PII first, so the masked question is what gets embedded, sent and logged. Two safety gates in orange: the similarity threshold refuses before spending any chat tokens, and the grounding check rejects an answer whose citations are not among the retrieved chunks. In the demo we upload a sixth document, ingest it, and it is answerable immediately with a citation.</aside>
+</section>

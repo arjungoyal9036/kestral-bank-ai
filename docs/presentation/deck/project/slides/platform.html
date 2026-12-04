@@ -1,0 +1,14 @@
+<section id="platform">
+<p class="eyebrow rise">Operations</p>
+<h2 class="title rise" style="--i:1">Every request can be traced end to end</h2>
+<div class="split">
+<div class="stack">
+<div class="card rise" style="--i:2"><h3>Correlation IDs</h3><p class="body">Set at the gateway, passed to every service and event, written in JSON logs and returned in each error body.</p></div>
+<div class="card rise" style="--i:3"><h3>One health view</h3><p class="body">GET /health/all checks each service and its database, broker, vector store and Azure connections.</p></div>
+<div class="card rise" style="--i:4"><h3>Secrets stay out of Git</h3><p class="body">Keys live only in .env, which is ignored; the repository ships .env.example with placeholders.</p></div>
+</div>
+<img class="shot fade" style="--i:3; width:960px; height:600px" src="/_blob/473c2cb77a96a75681df89390346ce1e" alt="System Health page showing all eight services and five infrastructure dependencies healthy">
+</div>
+<div class="foot"><p>Kestrel Bank · AI-enabled banking on microservices</p><p class="pnum"></p></div>
+<aside>This is the System Health page in the admin UI. It calls the gateway's /health/all, which fans out to every service. Each service reports its own dependencies: database, RabbitMQ consumer, outbox backlog, Qdrant, Blob Storage and the Azure OpenAI configuration. If anything fails in the demo, the correlation ID shown in the error lets us find the exact log lines across all services. Secrets: the mandatory gate. The .env file is git-ignored and I verified before pushing that no key, connection string or password value appears in any committed file.</aside>
+</section>

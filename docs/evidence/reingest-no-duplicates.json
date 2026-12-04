@@ -1,0 +1,78 @@
+{
+  "first_run": {
+    "run_id": "bad9c519-1c94-472f-ba56-f3249c15ea50",
+    "collection": "bank_policies",
+    "chunk_size_tokens": 300,
+    "chunk_overlap_tokens": 40,
+    "embedding_deployment": "text-embedding-3-small",
+    "documents": [
+      {
+        "document": "card-dispute-procedure.pdf",
+        "status": "unchanged",
+        "chunks": 4
+      },
+      {
+        "document": "fees-and-charges-schedule.pdf",
+        "status": "unchanged",
+        "chunks": 5
+      },
+      {
+        "document": "personal-loan-eligibility.docx",
+        "status": "unchanged",
+        "chunks": 4
+      },
+      {
+        "document": "privacy-policy.txt",
+        "status": "unchanged",
+        "chunks": 3
+      },
+      {
+        "document": "savings-account-terms.pdf",
+        "status": "unchanged",
+        "chunks": 5
+      }
+    ],
+    "vector_count": 21,
+    "embedding_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "duration_s": 3.63
+  },
+  "second_run": {
+    "run_id": "09fc4d2d-6974-4b74-a2e4-053027d2e819",
+    "collection": "bank_policies",
+    "chunk_size_tokens": 300,
+    "chunk_overlap_tokens": 40,
+    "embedding_deployment": "text-embedding-3-small",
+    "documents": [
+      {
+        "document": "card-dispute-procedure.pdf",
+        "status": "unchanged",
+        "chunks": 4
+      },
+      {
+        "document": "fees-and-charges-schedule.pdf",
+        "status": "unchanged",
+        "chunks": 5
+      },
+      {
+        "document": "personal-loan-eligibility.docx",
+        "status": "unchanged",
+        "chunks": 4
+      },
+      {
+        "document": "privacy-policy.txt",
+        "status": "unchanged",
+        "chunks": 3
+      },
+      {
+        "document": "savings-account-terms.pdf",
+        "status": "unchanged",
+        "chunks": 5
+      }
+    ],
+    "vector_count": 21,
+    "embedding_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "duration_s": 3.43
+  }
+}

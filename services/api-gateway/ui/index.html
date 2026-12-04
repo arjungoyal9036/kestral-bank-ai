@@ -8,34 +8,69 @@
 </head>
 <body>
 
+<!-- Icon set (inline SVG symbols, stroke icons drawn on a 24px grid) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h15l-4-4M20 16H5l4 4"/></symbol>
+  <symbol id="i-statement" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 7L7 17M16 17H7V8"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+</svg>
+
 <!-- ============================================================ AUTH SCREEN -->
 <div id="authScreen" class="auth-screen">
   <div class="auth-brand">
-    <div class="logo-mark big">K</div>
-    <h1>Kestrel Bank</h1>
-    <p>Digital banking with a safe, document-grounded AI assistant.</p>
+    <div class="brand-row"><div class="logo-mark big">K</div><span>Kestrel Bank</span></div>
+    <h1>Everyday banking, with an assistant that shows its sources.</h1>
+    <p>Open accounts, move money and read your statement. Ask policy questions and get answers quoted from the bank's own documents.</p>
     <ul class="auth-points">
-      <li>Accounts, transfers and statements</li>
-      <li>Answers cited from the bank's approved policies</li>
-      <li>Plain-language explanations of your transactions</li>
+      <li><svg class="ico"><use href="#i-transfer"/></svg><div><strong>Safe transfers</strong><span>Idempotent payments that never debit twice</span></div></li>
+      <li><svg class="ico"><use href="#i-spark"/></svg><div><strong>Cited AI answers</strong><span>Grounded in approved policies, page by page</span></div></li>
+      <li><svg class="ico"><use href="#i-lock"/></svg><div><strong>Privacy first</strong><span>Card numbers and IDs are masked before the model sees them</span></div></li>
     </ul>
     <p class="fine">Kestrel Bank is fictional. Prototype for demonstration only.</p>
   </div>
-  <div class="auth-card">
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-auth-tab="login" role="tab">Sign in</button>
-      <button class="tab" data-auth-tab="register" role="tab">Create account</button>
+  <div class="auth-side">
+    <div class="auth-card">
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="muted" id="authSub">Sign in to your account.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-auth-tab="login" role="tab">Sign in</button>
+        <button class="tab" data-auth-tab="register" role="tab">Create account</button>
+      </div>
+      <form id="authForm" autocomplete="on">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" required autocomplete="username" placeholder="you@example.com">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+        <button type="submit" class="btn primary block" id="authSubmit">Sign in</button>
+        <p class="form-msg" id="authMsg"></p>
+      </form>
+      <div class="auth-status">
+        <button class="link-btn" id="authHealthBtn"><svg class="ico sm"><use href="#i-pulse"/></svg>View system status</button>
+        <div id="authHealth" class="health-grid compact hidden"></div>
+      </div>
     </div>
-    <form id="authForm" autocomplete="on">
-      <label for="authEmail">Email</label>
-      <input id="authEmail" type="email" required autocomplete="username" placeholder="you@example.com">
-      <label for="authPassword">Password</label>
-      <input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
-      <button type="submit" class="btn primary block" id="authSubmit">Sign in</button>
-      <p class="form-msg" id="authMsg"></p>
-    </form>
-    <button class="link-btn" id="authHealthBtn">View system status</button>
-    <div id="authHealth" class="health-grid compact hidden"></div>
   </div>
 </div>
 
@@ -44,26 +79,27 @@
   <aside class="sidebar">
     <div class="brand"><div class="logo-mark">K</div><span>Kestrel Bank</span></div>
     <nav id="nav">
-      <a data-view="overview" class="active"><span class="ico">&#9638;</span>Overview</a>
-      <a data-view="payments"><span class="ico">&#8644;</span>Payments</a>
-      <a data-view="statement"><span class="ico">&#9776;</span>Statement</a>
-      <a data-view="notifications"><span class="ico">&#9993;</span>Notifications <span class="pill hidden" id="notifCount"></span></a>
-      <a data-view="assistant"><span class="ico">&#10022;</span>AI Assistant</a>
+      <div class="nav-section">Banking</div>
+      <a data-view="overview" class="active"><svg class="ico"><use href="#i-home"/></svg>Overview</a>
+      <a data-view="payments"><svg class="ico"><use href="#i-transfer"/></svg>Payments</a>
+      <a data-view="statement"><svg class="ico"><use href="#i-statement"/></svg>Statement</a>
+      <a data-view="notifications"><svg class="ico"><use href="#i-bell"/></svg>Notifications <span class="pill hidden" id="notifCount"></span></a>
+      <a data-view="assistant"><svg class="ico"><use href="#i-spark"/></svg>AI Assistant</a>
       <div class="nav-section admin-only hidden">Administration</div>
-      <a data-view="documents" class="admin-only hidden"><span class="ico">&#128462;</span>Documents &amp; RAG</a>
-      <a data-view="governance" class="admin-only hidden"><span class="ico">&#9881;</span>AI Governance</a>
-      <a data-view="system" class="admin-only hidden"><span class="ico">&#9679;</span>System Health</a>
+      <a data-view="documents" class="admin-only hidden"><svg class="ico"><use href="#i-db"/></svg>Documents &amp; RAG</a>
+      <a data-view="governance" class="admin-only hidden"><svg class="ico"><use href="#i-shield"/></svg>AI Governance</a>
+      <a data-view="system" class="admin-only hidden"><svg class="ico"><use href="#i-pulse"/></svg>System Health</a>
     </nav>
     <div class="sidebar-foot">
-      <div class="who"><div class="avatar" id="avatar">?</div><div><div id="whoName">-</div><div class="muted small" id="whoRole">-</div></div></div>
-      <button class="btn ghost block" id="logoutBtn">Sign out</button>
+      <div class="who"><div class="avatar" id="avatar">?</div><div class="who-text"><div id="whoName">-</div><div class="small" id="whoRole">-</div></div></div>
+      <button class="btn ghost block" id="logoutBtn"><svg class="ico sm"><use href="#i-logout"/></svg>Sign out</button>
     </div>
   </aside>
 
   <main class="content">
     <header class="topbar">
-      <h2 id="viewTitle">Overview</h2>
-      <div class="topbar-right"><span class="muted small" id="lastCid" title="Correlation ID of the last request"></span></div>
+      <div><h2 id="viewTitle">Overview</h2><div class="muted small" id="viewSub"></div></div>
+      <div class="topbar-right"><span class="cid-chip hidden" id="lastCid" title="Correlation ID of the last request (also in every service log)"></span></div>
     </header>
 
     <!-- ---------------------------------------------------- OVERVIEW -->
@@ -76,47 +112,60 @@
           <button class="btn primary">Save profile</button>
         </form>
       </div>
-      <div class="cards-row" id="summaryRow">
-        <div class="stat"><div class="muted small">Total balance</div><div class="stat-value" id="totalBalance">Rs. 0.00</div></div>
-        <div class="stat"><div class="muted small">Accounts</div><div class="stat-value" id="accountCount">0</div></div>
-        <div class="stat"><div class="muted small">KYC status</div><div class="stat-value" id="kycStatus">-</div></div>
+      <div class="cards-row">
+        <div class="stat hero"><div class="stat-label">Total balance</div><div class="stat-value" id="totalBalance">Rs. 0.00</div><div class="stat-foot" id="accountCount">0 accounts</div></div>
+        <div class="stat"><div class="stat-label"><span class="stat-ico in"><svg class="ico sm"><use href="#i-down"/></svg></span>Money in · 30 days</div><div class="stat-value" id="moneyIn">-</div><div class="stat-foot muted">Deposits and transfers received</div></div>
+        <div class="stat"><div class="stat-label"><span class="stat-ico out"><svg class="ico sm"><use href="#i-up"/></svg></span>Money out · 30 days</div><div class="stat-value" id="moneyOut">-</div><div class="stat-foot muted">Withdrawals and transfers sent</div></div>
+        <div class="stat"><div class="stat-label">KYC status</div><div class="stat-value" id="kycStatus">-</div><div class="stat-foot muted">Verified by the bank</div></div>
       </div>
-      <div class="section-head">
-        <h3>Your accounts</h3>
-        <form id="openAccountForm" class="inline-form">
-          <select id="openAccountType"><option value="SAVINGS">Savings</option><option value="CURRENT">Current</option></select>
-          <button class="btn primary">+ Open account</button>
-        </form>
-      </div>
+
+      <div class="section-head"><h3>Your accounts</h3></div>
       <div class="account-grid" id="accountGrid"></div>
-      <div class="empty hidden" id="noAccounts">No accounts yet. Open a savings or current account to get started.</div>
+
+      <div class="grid-2 overview-lower">
+        <div class="card">
+          <div class="section-head"><h3>Recent activity</h3><button class="btn link" id="seeStatement">View statement</button></div>
+          <ul class="activity" id="recentActivity"></ul>
+        </div>
+        <div class="card assistant-promo">
+          <div class="promo-head"><div class="logo-mark">K</div><div><h3>Ask Kestrel Assistant</h3><div class="muted small">Answers quoted from the bank's policy documents</div></div></div>
+          <form id="quickAsk" class="input-row"><input id="quickAskText" placeholder="e.g. What is the fee for a cheque bounce?" maxlength="2000"><button class="btn primary icon-btn" title="Ask"><svg class="ico"><use href="#i-send"/></svg></button></form>
+          <div class="suggestions left" id="quickSuggestions"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ---------------------------------------------------- PAYMENTS -->
     <section class="view hidden" id="view-payments">
       <div class="grid-2">
         <div class="card">
-          <h3>Transfer money</h3>
+          <div class="card-title"><span class="card-ico"><svg class="ico"><use href="#i-transfer"/></svg></span><div><h3>Transfer money</h3><div class="muted small">Between Kestrel Bank accounts, applied atomically</div></div></div>
           <form id="transferForm">
             <label>From account</label><select id="trFrom" class="account-select" required></select>
-            <label>To account number</label><input id="trTo" required pattern="\d{6,20}" placeholder="12-digit account number">
-            <label>Amount (Rs.)</label><input id="trAmount" type="number" min="0.01" step="0.01" required>
-            <label>Description (optional)</label><input id="trDesc" maxlength="140">
-            <label>Request ID <span class="muted small">(idempotency key: re-sending the same ID never debits twice)</span></label>
-            <div class="input-row"><input id="trReq" readonly><button type="button" class="btn ghost" id="trNewReq">New</button></div>
+            <label>To account number</label><input id="trTo" required pattern="\d{6,20}" placeholder="12-digit account number" inputmode="numeric">
+            <div class="quick-picks" id="ownAccountPicks"></div>
+            <label>Amount</label>
+            <div class="money-input"><span>Rs.</span><input id="trAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+            <div class="hint" id="trHint"></div>
+            <label>Description <span class="muted">(optional)</span></label><input id="trDesc" maxlength="140" placeholder="e.g. Rent for December">
+            <details class="more"><summary>Request ID (idempotency key)</summary>
+              <p class="muted small">Re-sending the same request ID never debits twice; the original result is returned instead.</p>
+              <div class="input-row"><input id="trReq" readonly><button type="button" class="btn ghost" id="trNewReq">New</button></div>
+            </details>
             <button class="btn primary block">Send transfer</button>
           </form>
           <div id="transferResult"></div>
         </div>
         <div class="card">
-          <h3>Deposit or withdraw</h3>
+          <div class="card-title"><span class="card-ico teal"><svg class="ico"><use href="#i-wallet"/></svg></span><div><h3>Deposit or withdraw</h3><div class="muted small">Cash movements on your own account</div></div></div>
           <form id="moveForm">
             <label>Account</label><select id="mvAccount" class="account-select" required></select>
-            <label>Amount (Rs.)</label><input id="mvAmount" type="number" min="0.01" step="0.01" required>
-            <label>Description (optional)</label><input id="mvDesc" maxlength="140">
+            <label>Amount</label>
+            <div class="money-input"><span>Rs.</span><input id="mvAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+            <label>Description <span class="muted">(optional)</span></label><input id="mvDesc" maxlength="140">
             <div class="btn-row">
-              <button class="btn primary" data-move="deposit">Deposit</button>
-              <button class="btn secondary" data-move="withdraw">Withdraw</button>
+              <button class="btn primary grow" data-move="deposit"><svg class="ico sm"><use href="#i-down"/></svg>Deposit</button>
+              <button class="btn secondary grow" data-move="withdraw"><svg class="ico sm"><use href="#i-up"/></svg>Withdraw</button>
             </div>
           </form>
           <div id="moveResult"></div>
@@ -131,18 +180,17 @@
           <div><label>Account</label><select id="stAccount" class="account-select" required></select></div>
           <div><label>From</label><input id="stFrom" type="date"></div>
           <div><label>To</label><input id="stTo" type="date"></div>
-          <div class="align-end"><button class="btn primary">Show statement</button></div>
+          <div class="align-end gap"><button class="btn primary">Apply</button><button type="button" class="btn ghost" id="stCsv" title="Download CSV"><svg class="ico sm"><use href="#i-download"/></svg>CSV</button></div>
         </form>
-        <div id="statementMeta" class="muted small"></div>
+        <div class="metric-row" id="statementSummary"></div>
         <div class="table-wrap"><table class="data" id="statementTable"></table></div>
       </div>
     </section>
 
     <!-- ---------------------------------------------------- NOTIFICATIONS -->
     <section class="view hidden" id="view-notifications">
-      <div class="card">
-        <div class="section-head"><h3>Notifications</h3><button class="btn ghost" id="refreshNotifs">Refresh</button></div>
-        <p class="muted small">Recorded asynchronously by notification-service from RabbitMQ events (transfer completed, login).</p>
+      <div class="card narrow">
+        <div class="section-head"><div><h3>Notifications</h3><div class="muted small">Written by notification-service from RabbitMQ events (transfers, sign-ins)</div></div><button class="btn ghost" id="refreshNotifs"><svg class="ico sm"><use href="#i-refresh"/></svg>Refresh</button></div>
         <ul class="timeline" id="notifList"></ul>
       </div>
     </section>
@@ -161,42 +209,49 @@
           </div>
           <form class="chat-input" id="chatForm">
             <textarea id="chatText" rows="1" maxlength="4000" placeholder="Ask about fees, accounts, loans, cards..."></textarea>
-            <button class="btn primary" id="chatSend">Send</button>
+            <button class="btn primary icon-btn" id="chatSend" title="Send"><svg class="ico"><use href="#i-send"/></svg></button>
           </form>
-          <div class="chat-foot muted small"><span id="charCount">0</span> / 2000 characters &middot; AI-generated, not financial advice</div>
+          <div class="chat-foot muted small"><span id="charCount">0</span> / 2000 characters &middot; AI-generated, not financial advice &middot; Shift+Enter for a new line</div>
         </div>
-        <aside class="card side-panel">
-          <h3>Explain my transactions</h3>
-          <p class="muted small">The assistant calls <code>get_recent_transactions</code>; the service checks you own the account before running it.</p>
-          <label>Account</label><select id="exAccount" class="account-select"></select>
-          <button class="btn primary block" id="explainBtn">Explain my last 3 transactions</button>
-          <hr>
-          <h3>Guardrail tests</h3>
-          <div class="chips-col" id="attackPrompts"></div>
+        <aside class="side-panel">
+          <div class="card">
+            <h3>Explain my transactions</h3>
+            <p class="muted small">Uses function calling: the model asks for <code>get_recent_transactions</code> and the service checks you own the account before running it.</p>
+            <label>Account</label><select id="exAccount" class="account-select"></select>
+            <button class="btn primary block" id="explainBtn"><svg class="ico sm"><use href="#i-spark"/></svg>Explain my last 3 transactions</button>
+          </div>
+          <div class="card">
+            <h3>Try the guardrails</h3>
+            <div class="chips-col" id="attackPrompts"></div>
+          </div>
         </aside>
       </div>
     </section>
 
     <!-- ---------------------------------------------------- DOCUMENTS & RAG -->
     <section class="view hidden" id="view-documents">
-      <div class="grid-2">
+      <div class="grid-2 top">
         <div class="card">
-          <h3>Upload policy document</h3>
-          <p class="muted small">Stored in Azure Blob Storage, container <code id="containerName">bank-policies</code>. PDF, DOCX or TXT.</p>
+          <div class="card-title"><span class="card-ico"><svg class="ico"><use href="#i-upload"/></svg></span><div><h3>Add a policy document</h3><div class="muted small">Stored in Azure Blob Storage, container <code id="containerName">bank-policies</code></div></div></div>
           <label class="dropzone" id="dropzone">
             <input type="file" id="docFile" accept=".pdf,.docx,.txt" hidden>
-            <span id="dropText">Drop a file here or click to choose</span>
+            <svg class="ico lg"><use href="#i-file"/></svg>
+            <span id="dropText">Drop a PDF, DOCX or TXT file here, or click to choose</span>
           </label>
-          <div class="btn-row"><button class="btn primary" id="uploadBtn">Upload to Blob</button><button class="btn secondary" id="ingestBtn">Run ingestion</button></div>
+          <ol class="steps">
+            <li><button class="btn primary" id="uploadBtn"><svg class="ico sm"><use href="#i-upload"/></svg>1. Upload to Blob</button></li>
+            <li><button class="btn secondary" id="ingestBtn"><svg class="ico sm"><use href="#i-refresh"/></svg>2. Run ingestion</button></li>
+          </ol>
+          <p class="muted small">Ingestion is incremental: unchanged documents are skipped, changed ones are re-chunked, deleted ones are removed from the index.</p>
           <div id="ingestResult"></div>
         </div>
         <div class="card">
-          <div class="section-head"><h3>Vector database</h3><button class="btn ghost" id="refreshStats">Refresh</button></div>
+          <div class="section-head"><div class="card-title flat"><span class="card-ico teal"><svg class="ico"><use href="#i-db"/></svg></span><div><h3>Vector database (Qdrant)</h3><div class="muted small">Chunks with document, page and blob-path metadata</div></div></div><button class="btn ghost" id="refreshStats"><svg class="ico sm"><use href="#i-refresh"/></svg></button></div>
           <div id="vectorStats"></div>
         </div>
       </div>
       <div class="card">
-        <div class="section-head"><h3>Documents in Blob Storage</h3><button class="btn ghost" id="refreshDocs">Refresh</button></div>
+        <div class="section-head"><h3>Documents in Blob Storage</h3><button class="btn ghost" id="refreshDocs"><svg class="ico sm"><use href="#i-refresh"/></svg>Refresh</button></div>
         <div class="table-wrap"><table class="data" id="docTable"></table></div>
       </div>
     </section>
@@ -204,38 +259,42 @@
     <!-- ---------------------------------------------------- GOVERNANCE -->
     <section class="view hidden" id="view-governance">
       <div class="card">
-        <div class="section-head"><h3>Token usage &amp; cost</h3><button class="btn ghost" id="refreshUsage">Refresh</button></div>
+        <div class="section-head"><h3>Token usage &amp; cost</h3><button class="btn ghost" id="refreshUsage"><svg class="ico sm"><use href="#i-refresh"/></svg>Refresh</button></div>
         <div id="usagePanel"></div>
       </div>
       <div class="card">
         <div class="section-head">
-          <h3>AI audit log</h3>
+          <div><h3>AI audit log</h3><div class="muted small">Only PII-masked text is stored. Click a row for the full record.</div></div>
           <div class="inline-form">
-            <select id="auditFilter"><option value="">All outcomes</option><option>ANSWERED</option><option>NOT_FOUND</option><option>BLOCKED_INJECTION</option><option>REFUSED_ACTION</option><option>REFUSED_DATA_ACCESS</option><option>REFUSED_OUT_OF_SCOPE</option><option>ESCALATION_REQUESTED</option><option>CONTENT_FILTERED</option><option>RATE_LIMITED</option><option>ERROR</option></select>
-            <button class="btn ghost" id="refreshAudit">Refresh</button>
+            <select id="auditFilter"><option value="">All outcomes</option><option>ANSWERED</option><option>NOT_FOUND</option><option>BLOCKED_INJECTION</option><option>BLOCKED_UNGROUNDED</option><option>REFUSED_ACTION</option><option>REFUSED_DATA_ACCESS</option><option>REFUSED_OUT_OF_SCOPE</option><option>ESCALATION_REQUESTED</option><option>INPUT_TOO_LARGE</option><option>CONTENT_FILTERED</option><option>RATE_LIMITED</option><option>ERROR</option></select>
+            <button class="btn ghost" id="refreshAudit"><svg class="ico sm"><use href="#i-refresh"/></svg></button>
           </div>
         </div>
-        <p class="muted small">Only PII-masked text is stored. Click a row for the full record.</p>
-        <div class="table-wrap"><table class="data clickable" id="auditTable"></table></div>
+        <div class="table-wrap"><table class="data clickable audit" id="auditTable"></table></div>
       </div>
       <div class="card">
         <h3>Active configuration</h3>
-        <div id="configPanel" class="kv-grid"></div>
+        <div id="configPanel"></div>
       </div>
     </section>
 
     <!-- ---------------------------------------------------- SYSTEM -->
     <section class="view hidden" id="view-system">
+      <div id="healthSummary"></div>
       <div class="card">
-        <div class="section-head"><h3>Service health</h3><button class="btn ghost" id="refreshHealth">Refresh</button></div>
+        <div class="section-head"><h3>Microservices</h3><button class="btn ghost" id="refreshHealth"><svg class="ico sm"><use href="#i-refresh"/></svg>Refresh</button></div>
         <div class="health-grid" id="healthGrid"></div>
+      </div>
+      <div class="card">
+        <h3>Infrastructure dependencies</h3>
+        <div class="health-grid" id="infraGrid"></div>
       </div>
     </section>
   </main>
 </div>
 
 <div id="toasts" class="toasts" aria-live="polite"></div>
-<div id="modal" class="modal hidden"><div class="modal-box"><button class="modal-close" id="modalClose">&times;</button><pre id="modalBody"></pre></div></div>
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="modal-close" id="modalClose">&times;</button><h3 id="modalTitle">Details</h3><pre id="modalBody"></pre></div></div>
 
 <script src="/ui/app.js"></script>
 </body>

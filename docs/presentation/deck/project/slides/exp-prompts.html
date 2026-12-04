@@ -1,0 +1,17 @@
+<section id="exp-prompts">
+<p class="eyebrow rise">Experimentation</p>
+<h2 class="title rise" style="--i:1">Five experiments, one variable at a time</h2>
+<p class="lede rise" style="--i:2">22 fixed evaluation questions, run against the live system on Azure. Accuracy means every required fact appears in the answer, or a correct “not found”.</p>
+<div class="rise" style="--i:3">
+<table class="tbl">
+<tr><th style="width:8%">Run</th><th style="width:18%">Variable</th><th style="width:44%">What we measured</th><th style="width:30%">Decision</th></tr>
+<tr><td>E1</td><td>Prompt version</td><td>v0 57%, v1 88%, v2 86%, v3 93% (means of 3 runs for v1, v3)</td><td>Prompt v3</td></tr>
+<tr><td>E2</td><td>Reasoning effort</td><td>All 100% correct; medium used 689 vs 73 tokens, 2.5× slower</td><td>Minimal</td></tr>
+<tr><td>E3</td><td>Chunk size</td><td>300 and 600 tokens both 100% hit rate; 1,000 fell to 83%</td><td>300 / 40 overlap</td></tr>
+<tr><td>E4</td><td>Top-k</td><td>2, 4 and 8 equally accurate; 8 costs 17% more</td><td>4, threshold 0.40</td></tr>
+<tr><td>E5</td><td>Grounding</td><td>RAG 0 unsupported statements, model only 43</td><td>RAG always on</td></tr>
+</table>
+</div>
+<div class="foot"><p>eval/evaluation-set.csv · eval/results/experiment-log.csv · docs/05-experiments.md</p><p class="pnum"></p></div>
+<aside>The runner, eval/run_experiments.py, logs in as ADMIN and uses an admin-only overrides field, so the production code path is what gets measured. Every run appends to the experiment log CSV and keeps per-call CSVs. One honest caveat: 14 questions means one question is 7 points, which is why E1 was repeated three times before choosing between v1 and v3. E2 asked for temperature, but gpt-5-nano does not accept temperature, so we varied the parameter that does control variability on this model, reasoning effort; on a standard model the same command varies temperature.</aside>
+</section>

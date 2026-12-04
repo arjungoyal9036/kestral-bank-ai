@@ -1,0 +1,18 @@
+<section id="config">
+<p class="eyebrow rise">Final configuration</p>
+<h2 class="title rise" style="--i:1">Every setting is backed by a measurement</h2>
+<div class="rise" style="--i:2">
+<table class="tbl">
+<tr><th style="width:22%">Setting</th><th style="width:22%">Value</th><th style="width:56%">Evidence</th></tr>
+<tr><td>Chat model</td><td>gpt-5-nano, minimal effort</td><td>100% fact accuracy at every effort; 9× fewer tokens than medium (E2)</td></tr>
+<tr><td>Prompt</td><td>rag_answer v3</td><td>93% mean accuracy, 6 of 6 unanswerable caught (E1)</td></tr>
+<tr><td>Chunks</td><td>300 tokens, 40 overlap</td><td>100% hit rate with 12% fewer prompt tokens than 600 (E3)</td></tr>
+<tr><td>Top-k</td><td>4</td><td>Same accuracy as 2 and 8; room for two-document answers (E4)</td></tr>
+<tr><td>Threshold</td><td>0.40</td><td>Below the lowest answerable score of 0.44 (E4)</td></tr>
+<tr><td>Grounding</td><td>Always on</td><td>0 vs 43 unsupported statements (E5)</td></tr>
+</table>
+</div>
+<p class="body rise" style="--i:3; margin-top:28px">Final evidence run: 20 of 22 evaluation questions as expected. The two others are the demo document’s questions, which answer with citations once it is uploaded.</p>
+<div class="foot"><p>.env.example · docker-compose.yml defaults · GET /ai/config shows the live values</p><p class="pnum"></p></div>
+<aside>This is the slide to point at when asked "why this value?". Each row names the experiment. The same values are the defaults in .env.example and docker-compose.yml, and the AI Governance page shows them live from GET /ai/config. The evidence file docs/evidence/rag-qa-results.md has all 22 questions with answers and citations, plus a re-ingestion run that proves no duplicates.</aside>
+</section>

@@ -1,0 +1,21 @@
+<section id="exp-tuning">
+<p class="eyebrow rise">Retrieval tuning</p>
+<h2 class="title rise" style="--i:1">Threshold 0.40, and why it is not enough</h2>
+<div class="nline fade" style="--i:2">
+<svg class="nline-svg" width="1664" height="120" viewBox="0 0 1664 120" aria-label="Number line of top similarity scores from 0.30 to 0.65: Q13 at 0.37, threshold at 0.40, lowest answerable at 0.44, median answerable at 0.51, Q14 at 0.60"><line x1="0" y1="60" x2="1664" y2="60" stroke="#B9C6D6" stroke-width="4"/><rect x="661" y="48" width="352" height="24" rx="12" fill="#0E8C7E" fill-opacity="0.18"/><line x1="475" y1="4" x2="475" y2="116" stroke="#0B2A43" stroke-width="4" stroke-dasharray="10 8"/><circle cx="314" cy="60" r="16" fill="#C8631C"/><circle cx="661" cy="60" r="16" fill="#0E8C7E"/><circle cx="1013" cy="60" r="16" fill="#0E8C7E"/><circle cx="1436" cy="60" r="16" fill="#C8631C"/></svg>
+<p class="nl nl-up" style="left:170px; width:300px; text-align:right"><b>Threshold 0.40</b></p>
+<p class="nl nl-up" style="left:640px; width:340px">Lowest answerable <b>0.44</b></p>
+<p class="nl nl-up" style="left:1256px; width:400px">Q14 home loan <b>0.60</b>, not answerable</p>
+<p class="nl nl-down" style="left:134px; width:360px; text-align:center">Q13 share price <b>0.37</b>, not answerable</p>
+<p class="nl nl-down" style="left:833px; width:360px; text-align:center">Median answerable <b>0.51</b></p>
+</div>
+<div class="cards">
+<div class="card mini rise" style="--i:3"><h3>Chunk size (E3)</h3>
+<table class="tbl mini-tbl"><tr><th>Tokens</th><th style="text-align:right">Hit rate</th><th style="text-align:right">Prompt</th></tr><tr><td>300 / 40</td><td style="text-align:right">100%</td><td style="text-align:right">1,943</td></tr><tr><td>600 / 80</td><td style="text-align:right">100%</td><td style="text-align:right">2,216</td></tr><tr><td>1000 / 130</td><td style="text-align:right">83%</td><td style="text-align:right">2,599</td></tr></table></div>
+<div class="card mini rise" style="--i:4"><h3>Top-k (E4)</h3>
+<table class="tbl mini-tbl"><tr><th>k</th><th style="text-align:right">Accuracy</th><th style="text-align:right">$ / 1k Q</th></tr><tr><td>2</td><td style="text-align:right">86%</td><td style="text-align:right">0.112</td></tr><tr><td>4</td><td style="text-align:right">86%</td><td style="text-align:right">0.134</td></tr><tr><td>8</td><td style="text-align:right">86%</td><td style="text-align:right">0.157</td></tr></table></div>
+<div class="card mini rise" style="--i:5"><h3>Two gates, two jobs</h3><p class="body">The threshold rejects off-topic questions before any chat tokens are spent. Q14 scores high because a home loan reads like the personal-loan policy; only prompt v3’s “related but different” rule catches it.</p></div>
+</div>
+<div class="foot"><p>Top-1 cosine similarity with text-embedding-3-small · details in docs/05-experiments.md</p><p class="pnum"></p></div>
+<aside>The specification suggested a threshold of 0.75. With text-embedding-3 models related text scores much lower, so 0.75 would refuse nearly everything. We measured the actual distribution: the lowest answerable question scored 0.44; the off-topic share-price question scored 0.37. 0.40 sits between them. But the scores overlap: the home-loan question scores 0.60 against the personal-loan document. No threshold can separate that without losing real questions, which is exactly why there is a second layer in the prompt. Chunk size: 300 matches 600 on accuracy with 12% fewer prompt tokens; 1,000 blends sections and misses. Top-k 4 leaves headroom for multi-document questions.</aside>
+</section>

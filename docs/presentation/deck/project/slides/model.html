@@ -1,0 +1,18 @@
+<section id="model">
+<p class="eyebrow rise">LLM fundamentals</p>
+<h2 class="title rise" style="--i:1">A small reasoning model, tuned for look-ups</h2>
+<div class="cards four">
+<div class="card stat-card rise" style="--i:2"><p class="big teal">$0.14</p><p class="body">per 1,000 answered questions, measured from token usage</p></div>
+<div class="card stat-card rise" style="--i:3"><p class="big">1,750</p><p class="body">average prompt tokens: system prompt, four chunks, question</p></div>
+<div class="card stat-card rise" style="--i:4"><p class="big">1.7 s</p><p class="body">average latency per answer, including retrieval</p></div>
+<div class="card stat-card rise" style="--i:5"><p class="big">$0.0001</p><p class="body">to embed all five policy documents (5,512 tokens)</p></div>
+</div>
+<div class="params rise" style="--i:6">
+<div class="param"><p class="p-k">Chat model</p><p class="p-v">gpt-5-nano</p><p class="small">Low cost; supports JSON mode and tool calling</p></div>
+<div class="param"><p class="p-k">Reasoning effort</p><p class="p-v">minimal</p><p class="small">Same accuracy as low or medium, 9× fewer tokens than medium</p></div>
+<div class="param"><p class="p-k">Token budget</p><p class="p-v">500 + 1,500</p><p class="small">Answer plus hidden reasoning, so answers are never empty</p></div>
+<div class="param"><p class="p-k">Input limit</p><p class="p-v">2,000 chars</p><p class="small">Longer input is rejected with 413, never silently cut</p></div>
+</div>
+<div class="foot"><p>Prices used: input $0.05, output $0.40, embedding $0.02 per 1M tokens (verify against the current price list)</p><p class="pnum"></p></div>
+<aside>Every call logs prompt, completion, reasoning and embedding tokens from the API's usage field, with latency and cost. GET /ai/usage aggregates them: about 11 cents per 1,000 questions overall, 14 cents per 1,000 answered questions, because guardrail refusals and not-found answers cost almost nothing. gpt-5-nano is a reasoning model: the service fixes temperature, so we control reasoning_effort and max_completion_tokens instead. The code detects this from the deployment name; a standard model like gpt-4o-mini uses temperature 0.1 instead. Write-up: docs/02-llm-fundamentals.md.</aside>
+</section>

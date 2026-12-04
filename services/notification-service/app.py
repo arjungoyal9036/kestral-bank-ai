@@ -5,6 +5,7 @@ Messages that fail processing are dead-lettered to notification-service.dlq for 
 If this service is down, events wait in the durable queue and are processed on restart.
 """
 import json
+from datetime import datetime, timezone
 import os
 import threading
 import uuid
@@ -44,6 +45,14 @@ def _mask(account: str) -> str:
     return "XXXX" + account[-4:] if account else "-"
 
 
+
+def _readable_time(iso: str) -> str:
+    """'2026-12-04T10:46:51.71+00:00' -> '04 Dec 2026, 10:46 UTC' (falls back to the raw value)."""
+    try:
+        return datetime.fromisoformat(iso).astimezone(timezone.utc).strftime("%d %b %Y, %H:%M UTC")
+    except (TypeError, ValueError):
+        return str(iso)
+
 def _notifications_for(event: dict) -> list[tuple[str, str, str]]:
     """Return (user_id, kind, message) tuples for an event."""
     if event["type"] == "transfer.completed":
@@ -57,7 +66,7 @@ def _notifications_for(event: dict) -> list[tuple[str, str, str]]:
              f"Ref {event['transfer_id']}."),
         ]
     if event["type"] == "user.login":
-        return [(event["user_id"], "LOGIN", f"New login to your account at {event['occurred_at']}.")]
+        return [(event["user_id"], "LOGIN", f"New sign-in to your account on {_readable_time(event['occurred_at'])}.")]
     return []
 
 

@@ -1,0 +1,22 @@
+<section id="prompts">
+<p class="eyebrow rise">Prompt engineering</p>
+<h2 class="title rise" style="--i:1">Prompts are versioned files, chosen by evidence</h2>
+<div class="split">
+<div class="rise" style="--i:2; width:1000px">
+<table class="tbl">
+<tr><th style="width:12%">Version</th><th style="width:48%">What it adds</th><th style="width:20%; text-align:right">Accuracy</th><th style="width:20%">Status</th></tr>
+<tr><td>v0</td><td>Plain instructions</td><td style="text-align:right">57%</td><td>Baseline</td></tr>
+<tr><td>v1</td><td>Role, scope, JSON format, refusals</td><td style="text-align:right">88%</td><td>Superseded</td></tr>
+<tr><td>v2</td><td>v1 + three few-shot examples</td><td style="text-align:right">86%</td><td>Superseded</td></tr>
+<tr class="hl"><td>v3</td><td>v1 + not-found rules and one example</td><td style="text-align:right">93%</td><td>Active</td></tr>
+</table>
+<p class="small" style="margin-top:20px">Accuracy on 14 model-dependent questions; v1 and v3 are means of three runs. v3 also caught 6 of 6 unanswerable questions.</p>
+</div>
+<div class="stack narrow">
+<div class="card rise" style="--i:3"><h3>Validated JSON</h3><p class="body">JSON mode, a pydantic schema, one repair retry; otherwise a safe answer. Raw model text never reaches the user.</p></div>
+<div class="card rise" style="--i:4"><h3>Function calling</h3><p class="body">Two tools, each checking that the caller owns the account before it reads anything.</p></div>
+</div>
+</div>
+<div class="foot"><p>prompts/rag_answer/v0–v3.yaml · each audit row records the template and version used</p><p class="pnum"></p></div>
+<aside>Prompts live in prompts/ as YAML with a version and changelog, not in code; the active version is an environment variable. The system prompt has role, scope, grounding, refusals, output format and tone, plus a canary string that the output guardrail checks for leaks. Surprise from E1: few-shot (v2) cost 30% more tokens and was not better; the model copied the short example style and dropped conditions. v3 kept the v1 structure and added only what the failures showed was missing. Robust errors: retries with exponential back-off and jitter on 429 and 5xx, honouring Retry-After; content-filter results answered gracefully.</aside>
+</section>

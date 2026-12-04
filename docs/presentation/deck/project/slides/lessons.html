@@ -1,0 +1,13 @@
+<section id="lessons">
+<p class="eyebrow rise">Lessons and next steps</p>
+<h2 class="title rise" style="--i:1">What the measurements taught us</h2>
+<div class="cards">
+<div class="card rise" style="--i:2"><div class="ico-box"><x-icon name="Chart"></x-icon></div><h3>Measure, don’t assume</h3><p class="body">Few-shot examples looked like best practice and made answers worse. The suggested 0.75 threshold would have refused almost every real question.</p></div>
+<div class="card rise" style="--i:3"><div class="ico-box"><x-icon name="Lock"></x-icon></div><h3>Layer the defences</h3><p class="body">Similarity scores overlap, so no single gate is enough. Threshold, prompt rules and the grounding check each catch what the others miss.</p></div>
+<div class="card rise" style="--i:4"><div class="ico-box"><x-icon name="Settings"></x-icon></div><h3>Know the model’s knobs</h3><p class="body">A reasoning model ignores temperature. Reasoning effort and the token budget are what control its cost, speed and consistency.</p></div>
+</div>
+<p class="next-label rise" style="--i:5">Next</p>
+<div class="row rise" style="--i:5"><p class="pill">Hybrid keyword + vector search</p><p class="pill">Key Vault and managed identity</p><p class="pill">Evaluation in CI on every prompt change</p><p class="pill">Larger, human-labelled test set</p></div>
+<div class="foot"><p>Kestrel Bank · AI-enabled banking on microservices</p><p class="pnum"></p></div>
+<aside>Three lessons, each from a number we measured. Next steps, if this went further: hybrid search would help the home-loan type of question where meaning is close but the product differs; Key Vault and managed identity replace keys in .env; run the evaluation set in CI so a prompt change cannot ship if accuracy drops; and grow the evaluation set beyond 22 questions with answers labelled by people from the business.</aside>
+</section>

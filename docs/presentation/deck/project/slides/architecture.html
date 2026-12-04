@@ -1,0 +1,30 @@
+<section id="architecture">
+<p class="eyebrow rise">Architecture</p>
+<h2 class="title rise" style="--i:1">Eight services, six databases, one command</h2>
+<div class="arch">
+<div class="arch-top rise" style="--i:2">
+<div class="node client"><p class="n-name">Web UI · Postman</p><p class="n-sub">Customer and admin</p></div>
+<x-shape kind="arrow-right" class="arrow-h"></x-shape>
+<div class="node gw"><p class="n-name">API Gateway</p><p class="n-sub">JWT check · roles · rate limit · correlation ID · /health/all</p></div>
+</div>
+<div class="arch-down rise" style="--i:3"><x-shape kind="arrow-down" class="arrow-v"></x-shape></div>
+<div class="arch-svcs">
+<div class="node svc rise" style="--i:4"><p class="n-name">Auth</p><p class="n-sub">PostgreSQL</p></div>
+<div class="node svc rise" style="--i:4"><p class="n-name">Customer</p><p class="n-sub">PostgreSQL</p></div>
+<div class="node svc rise" style="--i:5"><p class="n-name">Account</p><p class="n-sub">PostgreSQL</p></div>
+<div class="node svc rise" style="--i:5"><p class="n-name">Transaction</p><p class="n-sub">PostgreSQL</p></div>
+<div class="node svc rise" style="--i:6"><p class="n-name">Notification</p><p class="n-sub">PostgreSQL</p></div>
+<div class="node svc rise" style="--i:6"><p class="n-name">Document</p><p class="n-sub">Blob client</p></div>
+<div class="node svc ai rise" style="--i:7"><p class="n-name">AI Assistant</p><p class="n-sub">PostgreSQL</p></div>
+</div>
+<div class="arch-down rise" style="--i:8"><x-shape kind="arrow-down" class="arrow-v"></x-shape></div>
+<div class="arch-infra">
+<div class="node infra rise" style="--i:8"><p class="n-name">RabbitMQ</p><p class="n-sub">Transfer and login events, outbox relay</p></div>
+<div class="node infra rise" style="--i:9"><p class="n-name">Qdrant</p><p class="n-sub">Policy chunks with page metadata</p></div>
+<div class="node infra azure rise" style="--i:9"><p class="n-name">Azure Blob Storage</p><p class="n-sub">Container bank-policies</p></div>
+<div class="node infra azure rise" style="--i:10"><p class="n-name">Azure OpenAI</p><p class="n-sub">gpt-5-nano · text-embedding-3-small</p></div>
+</div>
+</div>
+<div class="foot"><p>docker compose up --build -d · only the gateway is published (127.0.0.1:8080)</p><p class="pnum"></p></div>
+<aside>Each service owns its data: six PostgreSQL databases, no shared schema. Services call each other only through APIs, internal endpoints need a service token, and identity headers are set by the gateway after it validates the JWT, so a client cannot spoof them. Transfers emit events through a transactional outbox to RabbitMQ; notification-service consumes them with de-duplication. Every request carries a correlation ID through every service log. Healthchecks plus depends_on make the single docker compose command start in the right order. Details in docs/architecture.md.</aside>
+</section>

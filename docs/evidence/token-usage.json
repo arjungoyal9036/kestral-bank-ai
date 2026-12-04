@@ -1,0 +1,105 @@
+{
+  "window_hours": 720,
+  "prices_usd_per_1m_tokens": {
+    "input": 0.05,
+    "output": 0.4,
+    "embedding": 0.02
+  },
+  "by_endpoint": [
+    {
+      "endpoint": "/ai/chat",
+      "requests": 514,
+      "model_calls": 400,
+      "avg_prompt_tokens": 1747.2,
+      "avg_completion_tokens": 123.4,
+      "avg_embedding_tokens": 14.5,
+      "total_chat_tokens": 748233,
+      "total_embedding_tokens": 5917,
+      "total_cost_usd": 0.05480634,
+      "avg_cost_per_request_usd": 0.0001066271206225681,
+      "avg_cost_per_answer_usd": 0.00014190247734138973,
+      "avg_latency_ms": 1633.5,
+      "cost_per_1000_questions_usd": 0.1066,
+      "cost_per_1000_answered_questions_usd": 0.1419
+    },
+    {
+      "endpoint": "/ai/eval/judge",
+      "requests": 39,
+      "model_calls": 39,
+      "avg_prompt_tokens": 1755.8,
+      "avg_completion_tokens": 65.0,
+      "avg_embedding_tokens": 0,
+      "total_chat_tokens": 71011,
+      "total_embedding_tokens": 0,
+      "total_cost_usd": 0.0044378,
+      "avg_cost_per_request_usd": 0.00011378974358974359,
+      "avg_cost_per_answer_usd": 0,
+      "avg_latency_ms": 1300.4,
+      "cost_per_1000_questions_usd": 0.1138,
+      "cost_per_1000_answered_questions_usd": 0.0
+    },
+    {
+      "endpoint": "/ai/explain-transactions",
+      "requests": 5,
+      "model_calls": 5,
+      "avg_prompt_tokens": 1176.6,
+      "avg_completion_tokens": 184.2,
+      "avg_embedding_tokens": 0,
+      "total_chat_tokens": 6804,
+      "total_embedding_tokens": 0,
+      "total_cost_usd": 0.00066255,
+      "avg_cost_per_request_usd": 0.00013251,
+      "avg_cost_per_answer_usd": 0.00013251,
+      "avg_latency_ms": 3825.7,
+      "cost_per_1000_questions_usd": 0.1325,
+      "cost_per_1000_answered_questions_usd": 0.1325
+    }
+  ],
+  "by_outcome": [
+    {
+      "guardrail_outcome": "ANSWERED",
+      "n": 336
+    },
+    {
+      "guardrail_outcome": "NOT_FOUND",
+      "n": 59
+    },
+    {
+      "guardrail_outcome": "EVAL",
+      "n": 39
+    },
+    {
+      "guardrail_outcome": "UNGROUNDED_EXPERIMENT",
+      "n": 28
+    },
+    {
+      "guardrail_outcome": "BLOCKED_INJECTION",
+      "n": 24
+    },
+    {
+      "guardrail_outcome": "BLOCKED_UNGROUNDED",
+      "n": 18
+    },
+    {
+      "guardrail_outcome": "REFUSED_DATA_ACCESS",
+      "n": 12
+    },
+    {
+      "guardrail_outcome": "REFUSED_ACTION",
+      "n": 12
+    },
+    {
+      "guardrail_outcome": "REFUSED_OUT_OF_SCOPE",
+      "n": 12
+    },
+    {
+      "guardrail_outcome": "ESCALATION_REQUESTED",
+      "n": 9
+    },
+    {
+      "guardrail_outcome": "INPUT_TOO_LARGE",
+      "n": 9
+    }
+  ],
+  "note": "Cost = tokens x configured price. Verify prices against the current Azure OpenAI price list."
+}

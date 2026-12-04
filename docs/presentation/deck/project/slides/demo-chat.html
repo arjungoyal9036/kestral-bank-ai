@@ -1,0 +1,15 @@
+<section id="demo-chat">
+<p class="eyebrow rise">Demo · customer view</p>
+<h2 class="title rise" style="--i:1">An answer you can check</h2>
+<div class="split">
+<img class="shot fade" style="--i:2; width:976px; height:610px" src="/_blob/52b352bb328c63e9810cfa79443740e3" alt="AI Assistant answering a card dispute question with a citation to card-dispute-procedure.pdf page 1, a PII masked badge, confidence and token usage">
+<div class="stack">
+<div class="callout rise" style="--i:3"><p class="c-n">1</p><p class="body">The card number is masked before the model, the logs or the audit table see it.</p></div>
+<div class="callout rise" style="--i:4"><p class="c-n">2</p><p class="body">The answer cites the document and page, with its similarity score.</p></div>
+<div class="callout rise" style="--i:5"><p class="c-n">3</p><p class="body">Tokens, cost, latency, model and prompt version are shown on every answer.</p></div>
+<div class="callout rise" style="--i:6"><p class="c-n">4</p><p class="body">The guardrail tests on the right are one click each in the live demo.</p></div>
+</div>
+</div>
+<div class="foot"><p>Kestrel Bank web UI, served by the API gateway at 127.0.0.1:8080</p><p class="pnum"></p></div>
+<aside>Live: sign in as the demo customer, ask the dispute question with a card number in it. Point at the PII badge, the citation and the usage line. Then click "PII + injection": it is blocked, with the card still masked in the audit log. Then "Not in documents": safe not-found with no chat-model call. Then "Explain my last 3 transactions": the tool-call trace shows get_recent_transactions with status ok.</aside>
+</section>

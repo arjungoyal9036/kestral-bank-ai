@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "gateway": "ok",
+  "services": {
+    "auth": {
+      "status": "ok",
+      "service": "auth-service",
+      "checks": {
+        "database": true
+      },
+      "http_status": 200
+    },
+    "customer": {
+      "status": "ok",
+      "service": "customer-service",
+      "checks": {
+        "database": true
+      },
+      "http_status": 200
+    },
+    "account": {
+      "status": "ok",
+      "service": "account-service",
+      "checks": {
+        "database": true
+      },
+      "http_status": 200
+    },
+    "transaction": {
+      "status": "ok",
+      "service": "transaction-service",
+      "checks": {
+        "database": true,
+        "outbox_pending": 0
+      },
+      "http_status": 200
+    },
+    "notification": {
+      "status": "ok",
+      "service": "notification-service",
+      "checks": {
+        "database": true,
+        "consumer_connected": true
+      },
+      "http_status": 200
+    },
+    "document": {
+      "status": "ok",
+      "service": "document-service",
+      "checks": {
+        "blob_storage": "ok",
+        "container": "bank-policies"
+      },
+      "http_status": 200
+    },
+    "ai": {
+      "status": "ok",
+      "service": "ai-assistant-service",
+      "checks": {
+        "database": true,
+        "vector_db": true,
+        "azure_openai": "configured",
+        "blob_storage": "configured",
+        "prompts": {
+          "eval_judge": [
+            "1"
+          ],
+          "explain_transactions": [
+            "1"
+          ],
+          "model_only": [
+            "1"
+          ],
+          "rag_answer": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      },
+      "http_status": 200
+    }
+  }
+}

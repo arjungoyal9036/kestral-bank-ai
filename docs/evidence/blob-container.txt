@@ -1,0 +1,8 @@
+Azure Blob Storage - container 'bank-policies' (listed 2026-12-04)
+
+name                                         size  last_modified              uploaded_by / sha256
+card-dispute-procedure.pdf                   3976  2026-12-04 10:14:21 UTC  9bf96d5e / 0c76b70475ff
+fees-and-charges-schedule.pdf                4213  2026-12-04 10:14:22 UTC  9bf96d5e / 09b32592858a
+personal-loan-eligibility.docx              37433  2026-12-04 10:14:23 UTC  9bf96d5e / 8fad9519204e
+privacy-policy.txt                           2704  2026-12-04 10:14:23 UTC  9bf96d5e / 64d2c0f8fce8
+savings-account-terms.pdf                    5493  2026-12-04 10:14:25 UTC  9bf96d5e / be9b390601f4

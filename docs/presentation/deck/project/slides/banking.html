@@ -1,0 +1,13 @@
+<section id="banking">
+<p class="eyebrow rise">Core banking</p>
+<h2 class="title rise" style="--i:1">Money moves exactly once, even on retry</h2>
+<div class="row pills rise" style="--i:2"><p class="pill">Register and log in (JWT)</p><p class="pill">Profile and KYC</p><p class="pill">Open accounts</p><p class="pill">Deposit and withdraw</p><p class="pill">Transfer</p><p class="pill">Statement</p><p class="pill">Notifications</p></div>
+<div class="cards four">
+<div class="card rise" style="--i:3"><p class="tag">Idempotent</p><h3>Request ID per transfer</h3><p class="body">The same ID returns the original result; reusing it with a different amount is a 409.</p></div>
+<div class="card rise" style="--i:4"><p class="tag">Atomic</p><h3>One database transaction</h3><p class="body">Debit and credit commit together, with row locks taken in a fixed order to avoid deadlocks.</p></div>
+<div class="card rise" style="--i:5"><p class="tag">Reliable events</p><h3>Transactional outbox</h3><p class="body">The event is saved with the transfer and relayed with publisher confirms; consumers de-duplicate.</p></div>
+<div class="card rise" style="--i:6"><p class="tag">Isolated</p><h3>Ownership on every call</h3><p class="body">Customer A reading customer B’s account gets a 403; admin routes need the ADMIN role.</p></div>
+</div>
+<div class="foot"><p>Kestrel Bank · AI-enabled banking on microservices</p><p class="pnum"></p></div>
+<aside>The seven banking features B1 to B7 all work through the gateway and are covered by the Postman collection (49 requests) and the smoke test (37 checks, all passing). The interesting part is safety under retries: a client that times out can resend the same request ID and never be debited twice. Debit and credit are one database transaction in account-service. The transfer event is written in the same transaction as the transfer (outbox), so a crash cannot lose or duplicate a notification.</aside>
+</section>
