@@ -44,6 +44,24 @@ def _owned_accounts(user_id: str) -> list[dict]:
     return r.json()["accounts"]
 
 
+def summarise_transactions(transactions: list[dict]) -> dict:
+    """Totals for the returned rows, computed here so the model never has to do arithmetic.
+
+    Rows arrive newest first, each with the running balance after it.
+    """
+    if not transactions:
+        return {"count": 0, "money_in": 0.0, "money_out": 0.0, "net_change": 0.0,
+                "balance_before": None, "balance_after": None}
+    signed = [float(t["signed_amount"]) for t in transactions]
+    oldest, newest = transactions[-1], transactions[0]
+    money_in = round(sum(a for a in signed if a > 0), 2)
+    money_out = round(-sum(a for a in signed if a < 0), 2)
+    return {"count": len(transactions), "money_in": money_in, "money_out": money_out,
+            "net_change": round(money_in - money_out, 2),
+            "balance_before": round(float(oldest["running_balance"]) - float(oldest["signed_amount"]), 2),
+            "balance_after": round(float(newest["running_balance"]), 2)}
+
+
 def execute(name: str, raw_args: str, user_id: str) -> tuple[dict, dict]:
     """Run a tool call for user_id. Returns (result_for_model, trace_for_audit)."""
     trace = {"tool": name, "status": "ok"}
@@ -85,7 +103,7 @@ def execute(name: str, raw_args: str, user_id: str) -> tuple[dict, dict]:
             stmt = r.json()
             trace["rows"] = stmt["count"]
             return {"account_id": _mask_account(account_id), "current_balance": stmt["current_balance"],
-                    "currency": "INR", "transactions": [
+                    "currency": "INR", "summary": summarise_transactions(stmt["transactions"]), "transactions": [
                         {"date": t["date"][:16].replace("T", " "), "type": t["type"], "amount": t["amount"],
                          "signed_amount": t["signed_amount"], "balance_after": t["running_balance"],
                          "counterparty_account": _mask_account(t["counterparty_account"]),

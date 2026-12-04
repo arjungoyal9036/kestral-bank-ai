@@ -11,6 +11,7 @@ const VIEWS = {
   statement: ["Statement", "Transactions with running balance"],
   notifications: ["Notifications", "Event-driven alerts for your accounts"],
   assistant: ["AI Assistant", "Policy answers with citations, and plain-language transaction explanations"],
+  profile: ["My profile", "Your personal details, sign-in and accounts"],
   documents: ["Documents & RAG", "Azure Blob Storage, ingestion and the vector index"],
   governance: ["AI Governance", "Token usage, cost, audit trail and active configuration"],
   system: ["System Health", "Every microservice and dependency, checked through the gateway"],
@@ -175,11 +176,13 @@ function showView(view) {
   $("viewSub").textContent = VIEWS[view][1];
   const loaders = { overview: loadOverview, payments: loadAccounts, statement: () => loadAccounts().then(loadStatement),
     notifications: loadNotifications, assistant: loadAccounts, documents: () => { loadDocuments(); loadVectorStats(); },
-    governance: () => { loadUsage(); loadAudit(); loadConfig(); }, system: loadSystem };
+    governance: () => { loadUsage(); loadAudit(); loadConfig(); }, system: loadSystem, profile: loadProfile };
   (loaders[view] || (() => {}))();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("#nav a").forEach((a) => a.addEventListener("click", () => showView(a.dataset.view)));
+$("whoCard").addEventListener("click", () => showView("profile"));
+$("whoCard").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showView("profile"); } });
 
 /* ------------------------------------------------------------------ accounts / overview */
 async function loadAccounts() {
@@ -205,7 +208,9 @@ async function loadOverview() {
   const [profile] = await Promise.all([api("GET", "/customers/me"), loadAccounts()]);
   state.profile = profile.ok ? profile.data : null;
   $("profileBanner").classList.toggle("hidden", !!state.profile || state.role === "ADMIN");
-  if (state.profile) $("whoName").textContent = state.profile.full_name;
+  if (state.profile) { $("whoName").textContent = state.profile.full_name; $("avatar").textContent = initials(state.profile.full_name, state.email); }
+  $("kycFoot").textContent = state.profile ? ({ PENDING: "Awaiting verification by the bank", VERIFIED: "Verified by the bank",
+    REJECTED: "Rejected: contact the bank" }[state.profile.kyc_status] || "") : "Create your profile first";
   $("kycStatus").replaceChildren(state.profile
     ? badge(state.profile.kyc_status, state.profile.kyc_status === "VERIFIED" ? "ok" : state.profile.kyc_status === "REJECTED" ? "bad" : "warn")
     : badge("NO PROFILE", "warn"));
@@ -520,6 +525,80 @@ $("chatText").addEventListener("input", updateCharCount);
 $("chatText").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat($("chatText").value); } });
 $("chatForm").addEventListener("submit", (e) => { e.preventDefault(); sendChat($("chatText").value); });
 
+/* ------------------------------------------------------------------ profile */
+const initials = (name, email) => {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length) return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+  return (email || "?")[0].toUpperCase();
+};
+const dateOnly = (iso) => (iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "-");
+const kycKind = (k) => (k === "VERIFIED" ? "ok" : k === "REJECTED" ? "bad" : "warn");
+const KYC_TEXT = { PENDING: "Pending: the bank has not verified your identity yet", VERIFIED: "Verified by the bank", REJECTED: "Rejected: please contact the bank" };
+
+function fillProfileForm(p) {
+  $("pfFullName").value = (p && p.full_name) || "";
+  $("pfPhone").value = (p && p.phone) || "";
+  $("pfDob").value = (p && p.date_of_birth) || "";
+  $("pfAddress").value = (p && p.address) || "";
+  $("pfEmailRo").value = state.email || "";
+  $("pfMsg").textContent = "";
+}
+
+async function loadProfile() {
+  const isAdmin = state.role === "ADMIN";
+  const [pr, ar] = await Promise.all([api("GET", "/customers/me"), isAdmin ? Promise.resolve({ ok: true, data: { accounts: [] } }) : api("GET", "/accounts")]);
+  const p = pr.ok ? pr.data : null;
+  state.profile = p;
+  $("pfAvatar").textContent = initials(p && p.full_name, state.email);
+  $("pfName").textContent = (p && p.full_name) || (isAdmin ? "Administrator" : "Your profile");
+  $("pfEmail").textContent = state.email || "-";
+  $("pfKyc").replaceChildren(p ? badge("KYC " + p.kyc_status, kycKind(p.kyc_status)) : badge(isAdmin ? "ADMIN" : "NO PROFILE", isAdmin ? "info" : "warn"));
+  $("pfSince").textContent = p ? "Customer since " + dateOnly(p.created_at) : "";
+  $("pfNoProfile").classList.toggle("hidden", !!p);
+  $("pfNoProfileText").textContent = isAdmin
+    ? "Administrator accounts manage the bank and do not hold a customer profile or bank accounts."
+    : "Fill in your details below to create one. A profile is needed before you can open an account.";
+  $("pfFormCard").classList.toggle("hidden", isAdmin && !p);
+  fillProfileForm(p);
+  const kv = (k, v) => h("div", { class: "kv" }, h("div", { class: "k" }, k), h("div", { class: "v" }, v));
+  $("pfSecurity").replaceChildren(
+    kv("Sign-in email", state.email || "-"),
+    kv("Role", isAdmin ? "Administrator" : "Customer"),
+    kv("Customer ID", short(state.userId, 8).toUpperCase()),
+    kv("KYC status", p ? KYC_TEXT[p.kyc_status] || p.kyc_status : "-"),
+    kv("Profile created", p ? when(p.created_at) : "-"),
+    kv("Last updated", p ? when(p.updated_at) : "-"));
+  const accounts = ar.ok ? ar.data.accounts : [];
+  state.accounts = isAdmin ? state.accounts : accounts;
+  $("pfAccounts").replaceChildren(...(accounts.length ? accounts.map((a) => h("li", {},
+    h("div", { class: "act-ico " + (a.account_type === "SAVINGS" ? "in" : "") }, icon("wallet", "sm")),
+    h("div", { class: "act-main" }, h("div", {}, (a.account_type === "SAVINGS" ? "Savings" : "Current") + " account"),
+      h("div", { class: "muted small mono" }, a.account_number.replace(/(\d{4})(?=\d)/g, "$1 ") + (a.created_at ? " · opened " + dateOnly(a.created_at) : ""))),
+    h("div", { class: "act-amt" }, money(a.balance))))
+    : [h("li", { class: "empty" }, isAdmin ? "Administrators do not hold bank accounts." : "No accounts yet. Open one from the overview.")]));
+}
+
+$("pfForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const body = { full_name: $("pfFullName").value.trim() };
+  for (const [key, id] of [["phone", "pfPhone"], ["date_of_birth", "pfDob"], ["address", "pfAddress"]]) {
+    const v = $(id).value.trim();
+    if (v) body[key] = v;
+  }
+  busy($("pfSave"), true);
+  const r = await api("POST", "/customers", body);
+  busy($("pfSave"), false);
+  const msg = $("pfMsg");
+  if (!r.ok) { msg.className = "form-msg error"; msg.textContent = errorText(r.data); return; }
+  msg.className = "form-msg ok"; msg.textContent = "Saved. Your details are up to date.";
+  $("whoName").textContent = r.data.full_name;
+  $("avatar").textContent = initials(r.data.full_name, state.email);
+  toast("Profile updated", "ok", r.cid);
+  loadProfile().then(() => { $("pfMsg").className = "form-msg ok"; $("pfMsg").textContent = "Saved. Your details are up to date."; });
+});
+$("pfReset").addEventListener("click", () => fillProfileForm(state.profile));
+$("pfToOverview").addEventListener("click", () => showView("overview"));
+
 /* ------------------------------------------------------------------ documents & RAG (admin) */
 const dz = $("dropzone");
 const DROP_DEFAULT = "Drop a PDF, DOCX or TXT file here, or click to choose";
@@ -558,7 +637,7 @@ $("ingestBtn").addEventListener("click", async () => {
     h("table", { class: "data", style: "margin-top:10px;background:#fff;border-radius:8px" },
       h("thead", {}, h("tr", {}, h("th", {}, "Document"), h("th", {}, "Status"), h("th", { class: "num" }, "Pages"), h("th", { class: "num" }, "Chunks"))),
       h("tbody", {}, d.documents.map((doc) => h("tr", {}, h("td", {}, doc.document),
-        h("td", {}, badge(doc.status, { indexed: "ok", updated: "info", unchanged: "", removed: "warn" }[doc.status] || "bad")),
+        h("td", {}, badge(doc.status, { indexed: "ok", updated: "info", unchanged: "neutral", removed: "warn" }[doc.status] || "bad")),
         h("td", { class: "num" }, doc.pages ?? "-"), h("td", { class: "num" }, doc.chunks ?? "-")))))));
   loadVectorStats();
 });
@@ -663,7 +742,7 @@ async function loadAudit() {
         h("td", {}, (e.pii_types || []).length ? (e.pii_types || []).map((p) => badge(p.replace(/_/g, " ").toLowerCase(), "warn")) : h("span", { class: "muted" }, "-")),
         h("td", {}, ds.length ? [h("span", { class: "doc-chip", title: ds.join(", ") }, ds[0]), ds.length > 1 ? h("span", { class: "muted small" }, `+${ds.length - 1}`) : null] : h("span", { class: "muted" }, "-")),
         h("td", { class: "num" }, `${e.prompt_tokens}/${e.completion_tokens}`),
-        h("td", { class: "mono nowrap" }, e.prompt_template ? `${e.prompt_template} v${e.prompt_version}` : "-"),
+        h("td", { class: "mono nowrap", title: e.prompt_template ? `${e.prompt_template} v${e.prompt_version}` : "" }, e.prompt_template ? `${e.prompt_template.replace("_transactions", "")} v${e.prompt_version}` : "-"),
         h("td", { class: "mono" }, short(e.user_id)));
     }) : h("tr", {}, h("td", { colspan: 8, class: "empty" }, "No audit entries."))));
 }

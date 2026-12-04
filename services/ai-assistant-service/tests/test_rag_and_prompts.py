@@ -42,3 +42,21 @@ def test_prompt_templates_load_with_versions():
 def test_missing_prompt_version_errors():
     with pytest.raises(prompts.PromptError):
         prompts.load("rag_answer", "99")
+
+
+def test_explain_prompt_v2_loads():
+    tpl = prompts.load("explain_transactions", "2")
+    assert str(tpl.version) == "2" and "summary" in tpl.system
+
+
+def test_transaction_summary_is_computed_in_code():
+    import tools
+    rows = [  # newest first, as transaction-service returns them
+        {"signed_amount": -12500, "running_balance": 60500},
+        {"signed_amount": -2000, "running_balance": 73000},
+        {"signed_amount": 75000, "running_balance": 75000},
+    ]
+    s = tools.summarise_transactions(rows)
+    assert s == {"count": 3, "money_in": 75000.0, "money_out": 14500.0, "net_change": 60500.0,
+                 "balance_before": 0.0, "balance_after": 60500.0}
+    assert tools.summarise_transactions([])["count"] == 0

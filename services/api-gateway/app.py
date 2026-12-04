@@ -96,14 +96,15 @@ def ui():
     return FileResponse(UI_FILE) if UI_FILE.exists() else JSONResponse({"service": "api-gateway"})
 
 
-UI_ASSETS = {"app.js", "app.css"}
+UI_ASSETS = {"app.js": None, "app.css": None, "inter.woff2": "font/woff2"}
 
 
 @app.get("/ui/{name}", include_in_schema=False)
 def ui_asset(name: str):
     if name not in UI_ASSETS:
         return JSONResponse(error_body("NOT_FOUND", "Not found"), 404)
-    return FileResponse(UI_FILE.with_name(name))
+    return FileResponse(UI_FILE.with_name(name), media_type=UI_ASSETS[name],
+                        headers={"Cache-Control": "max-age=86400"} if name.endswith(".woff2") else None)
 
 
 @app.get("/health/all")

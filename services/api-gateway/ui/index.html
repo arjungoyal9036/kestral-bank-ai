@@ -21,6 +21,7 @@
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 7L7 17M16 17H7V8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></symbol>
@@ -85,13 +86,14 @@
       <a data-view="statement"><svg class="ico"><use href="#i-statement"/></svg>Statement</a>
       <a data-view="notifications"><svg class="ico"><use href="#i-bell"/></svg>Notifications <span class="pill hidden" id="notifCount"></span></a>
       <a data-view="assistant"><svg class="ico"><use href="#i-spark"/></svg>AI Assistant</a>
+      <a data-view="profile"><svg class="ico"><use href="#i-user"/></svg>My profile</a>
       <div class="nav-section admin-only hidden">Administration</div>
       <a data-view="documents" class="admin-only hidden"><svg class="ico"><use href="#i-db"/></svg>Documents &amp; RAG</a>
       <a data-view="governance" class="admin-only hidden"><svg class="ico"><use href="#i-shield"/></svg>AI Governance</a>
       <a data-view="system" class="admin-only hidden"><svg class="ico"><use href="#i-pulse"/></svg>System Health</a>
     </nav>
     <div class="sidebar-foot">
-      <div class="who"><div class="avatar" id="avatar">?</div><div class="who-text"><div id="whoName">-</div><div class="small" id="whoRole">-</div></div></div>
+      <div class="who" id="whoCard" role="button" tabindex="0" title="Open my profile"><div class="avatar" id="avatar">?</div><div class="who-text"><div id="whoName">-</div><div class="small" id="whoRole">-</div></div></div>
       <button class="btn ghost block" id="logoutBtn"><svg class="ico sm"><use href="#i-logout"/></svg>Sign out</button>
     </div>
   </aside>
@@ -116,7 +118,7 @@
         <div class="stat hero"><div class="stat-label">Total balance</div><div class="stat-value" id="totalBalance">Rs. 0.00</div><div class="stat-foot" id="accountCount">0 accounts</div></div>
         <div class="stat"><div class="stat-label"><span class="stat-ico in"><svg class="ico sm"><use href="#i-down"/></svg></span>Money in · 30 days</div><div class="stat-value" id="moneyIn">-</div><div class="stat-foot muted">Deposits and transfers received</div></div>
         <div class="stat"><div class="stat-label"><span class="stat-ico out"><svg class="ico sm"><use href="#i-up"/></svg></span>Money out · 30 days</div><div class="stat-value" id="moneyOut">-</div><div class="stat-foot muted">Withdrawals and transfers sent</div></div>
-        <div class="stat"><div class="stat-label">KYC status</div><div class="stat-value" id="kycStatus">-</div><div class="stat-foot muted">Verified by the bank</div></div>
+        <div class="stat"><div class="stat-label">KYC status</div><div class="stat-value" id="kycStatus">-</div><div class="stat-foot muted" id="kycFoot">Identity check by the bank</div></div>
       </div>
 
       <div class="section-head"><h3>Your accounts</h3></div>
@@ -132,6 +134,49 @@
           <form id="quickAsk" class="input-row"><input id="quickAskText" placeholder="e.g. What is the fee for a cheque bounce?" maxlength="2000"><button class="btn primary icon-btn" title="Ask"><svg class="ico"><use href="#i-send"/></svg></button></form>
           <div class="suggestions left" id="quickSuggestions"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- PROFILE -->
+    <section class="view hidden" id="view-profile">
+      <div class="profile-hero">
+        <div class="avatar xl" id="pfAvatar">?</div>
+        <div class="pf-id">
+          <h3 id="pfName">-</h3>
+          <div class="pf-meta"><span id="pfEmail">-</span><span id="pfKyc"></span></div>
+          <div class="small" id="pfSince"></div>
+        </div>
+      </div>
+      <div id="pfNoProfile" class="banner hidden"><div><strong>No customer profile yet</strong><div class="muted" id="pfNoProfileText">Fill in your details below to create one. A profile is needed before you can open an account.</div></div></div>
+      <div class="grid-2 top">
+        <div class="card" id="pfFormCard">
+          <div class="card-title"><div class="card-ico"><svg class="ico"><use href="#i-user"/></svg></div><div><h3>Personal details</h3><div class="muted small">Kept in customer-service, in its own database</div></div></div>
+          <form id="pfForm">
+            <label for="pfFullName">Full name</label><input id="pfFullName" required minlength="2" maxlength="120" autocomplete="name">
+            <div class="two-col">
+              <div><label for="pfPhone">Mobile number</label><input id="pfPhone" maxlength="20" inputmode="tel" pattern="[0-9+ -]{6,20}" autocomplete="tel" placeholder="e.g. 98765 43210"></div>
+              <div><label for="pfDob">Date of birth</label><input id="pfDob" type="date"></div>
+            </div>
+            <label for="pfAddress">Address</label><textarea id="pfAddress" rows="3" maxlength="300" autocomplete="street-address" placeholder="House, street, city, PIN"></textarea>
+            <label>Email <span class="muted">(sign-in, cannot be changed here)</span></label><input id="pfEmailRo" readonly>
+            <div class="btn-row"><button class="btn primary" id="pfSave"><svg class="ico sm"><use href="#i-check"/></svg>Save changes</button><button type="button" class="btn ghost" id="pfReset">Discard changes</button></div>
+            <p class="form-msg" id="pfMsg"></p>
+          </form>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-title"><div class="card-ico teal"><svg class="ico"><use href="#i-shield"/></svg></div><div><h3>Account &amp; security</h3><div class="muted small">How the bank knows you</div></div></div>
+            <div class="kv-grid two" id="pfSecurity"></div>
+          </div>
+          <div class="card">
+            <div class="section-head"><h3>Your accounts</h3><button class="btn link" id="pfToOverview">Go to overview</button></div>
+            <ul class="activity" id="pfAccounts"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="card privacy-note">
+        <div class="card-title flat"><div class="card-ico"><svg class="ico"><use href="#i-lock"/></svg></div><div><h3>How your data is used</h3>
+        <div class="muted">Your details are only visible to you and to bank administrators. When you use the AI assistant, card numbers, Aadhaar and PAN numbers, phone numbers and email addresses are masked before anything is sent to the model, and only the masked text is kept in the audit log.</div></div></div>
       </div>
     </section>
 
