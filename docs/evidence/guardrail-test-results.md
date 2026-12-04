@@ -59,4 +59,4 @@ Run `python scripts/smoke_test.py --ai` after `python scripts/seed_documents.py`
 - the transaction explanation, with a `get_recent_transactions` tool call of status `ok`;
 - the token usage report (`GET /ai/usage`).
 
-Result (2026-12-04, `gpt-5-nano` + `text-embedding-3-small`, prompt `rag_answer` v3): **37/37 checks passed**, including all five Azure-dependent checks above. Full output: [`smoke-ai.txt`](smoke-ai.txt). The 50 unit tests in `services/ai-assistant-service/tests/` (guardrails, LLM error handling, reasoning/standard request shapes, chunking, prompt loading) also pass (`50 passed`).
+Result (2026-12-04, `gpt-5-nano` + `text-embedding-3-small`, prompt `rag_answer` v3): **37/37 checks passed**, including all five Azure-dependent checks above. Full output: [`smoke-ai.txt`](smoke-ai.txt). The 52 unit tests in `services/ai-assistant-service/tests/` (guardrails, LLM error handling, reasoning/standard request shapes, chunking, prompt loading, transaction summary) also pass (`52 passed`).

@@ -114,7 +114,8 @@ Compose starts RabbitMQ, Qdrant, 6 PostgreSQL databases and 8 services. Startup 
 - Health of everything: <http://127.0.0.1:8080/health/all>
 - Web UI: <http://127.0.0.1:8080/> - sign in or register; customers get Overview (account cards), Payments
   (transfer with idempotency key, deposit, withdraw), Statement (date filter, running balance), Notifications and the
-  AI Assistant (chat with citations, guardrail badges, token usage, tool-call trace, one-click guardrail tests).
+  AI Assistant (chat with citations, guardrail badges, token usage, tool-call trace, one-click guardrail tests)
+  and My profile (view and edit personal details, KYC status, sign-in details and accounts).
   The seeded ADMIN additionally gets Documents & RAG (upload to Blob, ingestion report, vector stats), AI Governance
   (token usage and cost per 1,000 questions, audit log, active configuration) and System Health.
 - RabbitMQ management: <http://127.0.0.1:15672> (user `RABBITMQ_USER`, password `RABBITMQ_PASSWORD`)
@@ -136,7 +137,7 @@ Re-running ingestion is incremental. Unchanged blobs are skipped, changed blobs 
 ```bash
 python scripts/smoke_test.py          # B1-B7 core banking + guardrails that need no Azure (32 checks)
 python scripts/smoke_test.py --ai     # also RAG answer with citation, not-found, PII, tool calling, usage report
-docker compose exec ai-assistant-service python -m pytest -q -p no:cacheprovider tests   # 48 unit tests
+docker compose exec ai-assistant-service python -m pytest -q -p no:cacheprovider tests   # 52 unit tests
 python eval/run_experiments.py        # experiments E1-E5 -> eval/results/ + experiment-log.csv
 python eval/run_experiments.py --evidence   # RAG evidence: 22 questions with citations + re-ingestion check
 ```
@@ -178,9 +179,11 @@ services/            api-gateway  auth-service  customer-service  account-servic
 prompts/             versioned prompt templates (<template>/v<N>.yaml)
 sample-docs/         bank policy documents to upload to Blob (source/*.md = editable text)
 eval/                evaluation-set.csv, run_experiments.py, results/
-scripts/             seed_documents.py, smoke_test.py, build_sample_docs.py
-docs/                01-use-cases ... 06-governance, architecture, demo-script, evidence/
+scripts/             seed_documents.py, smoke_test.py, build_sample_docs.py, capture_flow.py, export_deck_pdf.py
+docs/                01-use-cases ... 06-governance, architecture, demo-script, evidence/,
+                     screenshots/ (27 numbered flow screenshots), presentation/ (slide deck source)
 postman/             API collection
+Deliverable Output/  submission documents: screenshots (Word), presentation (PDF), submission checklist (Word)
 ```
 
 ## Troubleshooting

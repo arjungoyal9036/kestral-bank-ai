@@ -7,7 +7,7 @@
 <div class="card rise" style="--i:3"><p class="tag">After the model</p><h3>Output guardrails</h3>
 <ul class="glist"><li>Validate the JSON schema; repair once, else a safe answer</li><li>Reject answers whose citations were not retrieved</li><li>Block any reply that leaks the system-prompt canary</li><li>Mask PII in the output and add the disclaimer</li><li>Audit every call with the masked question only</li></ul></div>
 </div>
-<div class="row rise" style="--i:4; margin-top:36px"><p class="pill teal">Smoke test 37 / 37 passed</p><p class="pill teal">50 unit tests passed</p><p class="pill teal">0 raw card numbers in logs or audit</p></div>
+<div class="row rise" style="--i:4; margin-top:36px"><p class="pill teal">Smoke test 37 / 37 passed</p><p class="pill teal">52 unit tests passed</p><p class="pill teal">0 raw card numbers in logs or audit</p></div>
 <div class="foot"><p>docs/06-governance.md · docs/evidence/guardrail-test-results.md</p><p class="pnum"></p></div>
 <aside>Input checks run in a fixed order and most need no model call, so attacks cost nothing. Injection detection normalises Unicode and strips zero-width characters before matching. The output side never trusts the model: schema, grounding, canary and PII checks all run on every answer. The audit table stores only the masked question, the outcome, prompt version, token counts and retrieved sources; I checked that the test card number appears zero times in logs and in the audit table. Rate limit: 10 AI questions per minute per customer, plus a gateway-wide limit.</aside>
 </section>
